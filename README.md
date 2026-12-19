@@ -16,8 +16,9 @@ Engineering teams routinely mistake physical disk carriers ($) and unverified te
 This textbook provides the first unified, comprehensive bridge between **Formal Realist Ontology** and **Mission-Critical Autonomous Systems Engineering**:
 
 1. **Volume I: Theoretical Foundations (The Pure Ontology)**: Grounded in Basic Formal Ontology (BFO / ISO 21838-2), Information Artifact Ontology (IAO), Document Acts (d-acts), Adolf Reinach’s social act phenomenology, John Searle’s constitutive rules, and Nicolai Hartmann’s *Tunsollen* vs. *Seinsollen* distinction.
-2. **Volume II: Systems Engineering (The Software Protocol)**: Translates pure ontology into computational silicon using the **Montesquieu Trias Politica of Software (Control Zones A / B / C)**, deterministic gate compilers, **Canonical Rule Table $**, settlement locks ($\kappa = \langle L, M, R, C angle$), and Git as an append-only institutional event ledger.
-3. **Volume III: Industry Tech Stack & Career Playbook**: A complete technical masterclass in OWL 2, RDF, SPARQL, SHACL, FIBO, and modern graph databases, designed to position practitioners at the pinnacle of high-stakes Knowledge Graph, Defense, Pharmaceutical, and Autonomous AI engineering roles.
+2. **Volume II: Systems Engineering (The Software Protocol)**: Translates pure ontology into computational silicon using the **Montesquieu Trias Politica of Software (Control Zones A / B / C)**, deterministic gate compilers, **Canonical Rule Table $**, settlement locks ($\kappa = \langle L, M, R, C 
+angle$), and Git as an append-only institutional event ledger.
+3. **Volume III: Industry Tech Stack & Enterprise Compliance**: A complete technical masterclass in OWL 2, RDF, SPARQL, SHACL, FIBO, and modern graph databases, designed to position practitioners at the pinnacle of high-stakes Knowledge Graph, Defense, Pharmaceutical, and Autonomous AI engineering roles.
 
 ---
 
@@ -33,7 +34,8 @@ This textbook provides the first unified, comprehensive bridge between **Formal 
   * *Ch 6: Deontic Bonds, Positions, and Power Relations (Hohfeld & Reinach)*
 * **Part III: Epistemic Hygiene, Settlement & The Calculus of Closure**
   * *Ch 7: Epistemic Hygiene in Autonomous Systems (Truthmaker vs. Truthbearer)*
-  * *Ch 8: Canonical Rule Table $ & Settlement Locks ($\kappa = \langle L, M, R, C angle$)*
+  * *Ch 8: Canonical Rule Table $ & Settlement Locks ($\kappa = \langle L, M, R, C 
+angle$)*
   * *Ch 9: The Three Control Zones (Separation of Powers: Proposer, Judge, Kernel)*
 * **Part IV: The Modern Knowledge Stack & Applied Ontology Engineering**
   * *Ch 10: Semantic Web Standards & Description Logics (OWL 2, RDF, SPARQL)*
@@ -47,10 +49,10 @@ This textbook provides the first unified, comprehensive bridge between **Formal 
 * **Part VI: Enterprise Production Case Studies**
   * *Ch 17: Production Case Study 1 — Automated Cross-Repository E-Commerce & ERP*
   * *Ch 18: Production Case Study 2 — Executive Task Settlement & Audit Governance*
-* **Part VII: The Professional Playbook: Landing High-Impact Ontology Roles**
-  * *Ch 19: The Industry Landscape & Job Market Profiles*
-  * *Ch 20: Building the Unassailable Portfolio*
-  * *Ch 21: Cracking the Technical Interview*
+* **Part VII: Verification, Auditing & Regulatory Compliance**
+  * *Ch 19: Automated Reasoning & Formal Consistency Proofs (DL Reasoners & Tableau)*
+  * *Ch 20: Regulatory Compliance & Legal Ontologies (EU AI Act, Basel III/IV & FIBO)*
+  * *Ch 21: Enterprise Migration & Knowledge Graph Modernization (RDBMS to Graph)*
 
 ---
 
