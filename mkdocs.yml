@@ -73,10 +73,10 @@ nav:
   - Part VI - Enterprise Case Studies:
       - '17. Cross-Repo E-Commerce & ERP': part6_case_studies/17_ecommerce_erp_case_study.md
       - '18. Task Settlement & Audit Governance': part6_case_studies/18_executive_task_governance.md
-  - Part VII - Career Playbook:
-      - '19. Industry Landscape & Roles': part7_career_playbook/19_industry_landscape.md
-      - '20. Building the Portfolio': part7_career_playbook/20_building_portfolio.md
-      - '21. The Technical Interview': part7_career_playbook/21_technical_interview.md
+  - Part VII - Verification & Regulatory Compliance:
+      - '19. Automated Reasoning & Proofs': part6_enterprise_governance/19_automated_reasoning.md
+      - '20. Regulatory & Legal Ontologies': part6_enterprise_governance/20_regulatory_compliance.md
+      - '21. Knowledge Graph Modernization': part6_enterprise_governance/21_kg_modernization.md
   - Appendices:
       - 'Appendix A: Formal Axioms': appendices/appendix_a_axioms.md
       - 'Appendix B: Rule Table K': appendices/appendix_b_table_k.md
