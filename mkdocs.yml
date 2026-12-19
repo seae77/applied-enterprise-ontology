@@ -1,0 +1,85 @@
+site_name: Applied Enterprise Ontology & Autonomous Systems
+site_author: Sebastian Aeschbach
+site_description: Foundations, Institutional Mechanics, Neuro-Symbolic Architecture, and Industry Practice
+site_url: https://seae77.github.io/applied-enterprise-ontology/
+repo_url: https://github.com/seae77/applied-enterprise-ontology
+repo_name: seae77/applied-enterprise-ontology
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+  - toc:
+      permalink: true
+
+extra_javascript:
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Part I - Foundations & Tri-Stratum:
+      - '1. Semantic Drift & Realism': part1_foundations/01_realism_and_drift.md
+      - '2. Upper Ontologies (BFO & IAO)': part1_foundations/02_upper_ontologies_bfo_iao.md
+      - '3. Tri-Stratum & 7-Sublayer Canvas': part1_foundations/03_tri_stratum_model.md
+  - Part II - Social Acts & Institutional Mechanics:
+      - '4. Speech Acts (Reinach & Searle)': part2_social_acts/04_speech_acts_reinach_searle.md
+      - '5. Document Acts (d-acts)': part2_social_acts/05_document_acts_dacts.md
+      - '6. Tunsollen vs. Seinsollen': part2_social_acts/06_tunsollen_seinsollen.md
+  - Part III - Epistemic Hygiene & Closure Calculus:
+      - '7. Epistemic Hygiene': part3_closure_calculus/07_epistemic_hygiene.md
+      - '8. Rule Table K & Settlement': part3_closure_calculus/08_rule_table_k_settlement.md
+      - '9. Control Zones (A, B, C)': part3_closure_calculus/09_control_zones.md
+  - Part IV - Modern Knowledge Stack:
+      - '10. Semantic Web & OWL 2': part4_tech_stack/10_semantic_web_owl_shacl.md
+      - '11. Graph Databases & Triplestores': part4_tech_stack/11_graph_databases.md
+      - '12. SHACL & LinkML Compilers': part4_tech_stack/12_shacl_linkml.md
+      - '13. Industry Domain Ontologies': part4_tech_stack/13_industry_ontologies.md
+  - Part V - Neuro-Symbolic Agent Governance:
+      - '14. Sandboxed Proposers': part5_neuro_symbolic/14_neuro_symbolic_pattern.md
+      - '15. Git as Institutional Ledger': part5_neuro_symbolic/15_git_as_institutional_log.md
+      - '16. Deterministic Diff Gates': part5_neuro_symbolic/16_coding_gate.md
+  - Part VI - Enterprise Case Studies:
+      - '17. Cross-Repo E-Commerce & ERP': part6_case_studies/17_ecommerce_erp_case_study.md
+      - '18. Task Settlement & Audit Governance': part6_case_studies/18_executive_task_governance.md
+  - Part VII - Career Playbook:
+      - '19. Industry Landscape & Roles': part7_career_playbook/19_industry_landscape.md
+      - '20. Building the Portfolio': part7_career_playbook/20_building_portfolio.md
+      - '21. The Technical Interview': part7_career_playbook/21_technical_interview.md
+  - Appendices:
+      - 'Appendix A: Formal Axioms': appendices/appendix_a_axioms.md
+      - 'Appendix B: Rule Table K': appendices/appendix_b_table_k.md
+      - 'Appendix C: Production Code': appendices/appendix_c_code.md
+      - 'Appendix D: Master Schemas': appendices/appendix_d_schemas.md
+      - 'Appendix E: Glossary': appendices/appendix_e_glossary.md
