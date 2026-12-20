@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 505" width="900" height="505">
+<title>Thirty-eight cartons, with two empty places</title>
+<defs>
+  <g id="carton" stroke="#102f40" stroke-width="1.75" stroke-linejoin="round">
+    <path d="M0 0l42 20v54L0 54z" fill="#85bfb6"/>
+    <path d="M42 20l42-20v54L42 74z" fill="#347e82"/>
+    <path d="M0 0l42-20L84 0 42 20Z" fill="#fbf0d5"/>
+    <path d="M17-8l42 20 8-4-42-20z" fill="#d8c696" stroke="none"/>
+    <path d="M59 12v13l8-4V8z" fill="#c0a97d" stroke="none"/>
+    <path d="M8 31l13 6v12L8 43Z" fill="#f6eed9" stroke="none"/>
+    <path d="M12 36v6m3-5v6m2-5v6" stroke-width="1"/>
+  </g>
+  <g id="space" stroke="#feb677" fill="none" stroke-width="1.9" stroke-dasharray="5 4" stroke-linejoin="round">
+    <path d="M0 0l42-20L84 0 42 20ZM0 0v54l42 20 42-20V0M42 20v54"/>
+  </g>
+  <g id="row">
+    <use xlink:href="#carton" x="141" y="-66"/>
+    <use xlink:href="#carton" x="94" y="-44"/>
+    <use xlink:href="#carton" x="47" y="-22"/>
+    <use xlink:href="#carton"/>
+  </g>
+  <g id="pair">
+    <use xlink:href="#row"/>
+    <use xlink:href="#row" x="48" y="23"/>
+  </g>
+</defs>
+<g transform="translate(112 137)">
+<g stroke="#759ca4" stroke-width="1" fill="none">
+  <path d="M-90 12L542 314M-39-64l636 303M72-107l608 290M193-114l568 270M-67 123L271-35M72 182L392 32M250 265L642 82M375 314L749 139" opacity="0.55"/>
+  <path d="M-12 98L448 317M-12 91v14M448 310v14M628 242l140-66M628 235v14M768 169v14"/>
+</g>
+<use xlink:href="#pair"/>
+<use xlink:href="#pair" x="96" y="46"/>
+<use xlink:href="#pair" x="192" y="92"/>
+<use xlink:href="#pair" x="288" y="138"/>
+<use xlink:href="#row" x="384" y="184"/>
+<use xlink:href="#carton" x="573" y="141"/>
+<use xlink:href="#carton" x="526" y="163"/>
+<use xlink:href="#space" x="479" y="185"/>
+<use xlink:href="#space" x="432" y="207"/>
+</g></svg>

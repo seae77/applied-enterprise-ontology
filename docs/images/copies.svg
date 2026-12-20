@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="243" viewBox="0 0 800 243">
+<title>Two bearers, two concretisations and one directive</title>
+<rect width="800" height="243" fill="#f5f6f2"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#142f40">
+<defs>
+ <g id="label">
+  <path d="M0 0H138L159 20V62H0Z" fill="white" stroke="#336b6c" stroke-width="2"/>
+  <path d="M138 0v20h21" fill="#cae1d9" stroke="#336b6c" stroke-width="2"/>
+  <text x="13" y="39" font-size="19" font-weight="bold">Keep upright</text>
+ </g>
+</defs>
+<g fill="#086863" font-weight="bold" font-size="15" letter-spacing="1.7">
+ <text x="35" y="34">SHEET</text><text x="302" y="34">INSCRIPTION</text><text x="603" y="34">CONTENT</text>
+</g>
+<g fill="none" stroke="#446072" stroke-width="2.1">
+<path d="M289 91H208l10-5m-10 5 10 5M289 186H208l10-5m-10 5 10 5"/>
+<path d="M461 91C507 91 516 127 574 130l-11-6m11 6-11 5M461 186C507 186 516 150 574 147l-11-5m11 5-11 6"/>
+</g>
+<use xlink:href="#label" x="32" y="58"/><use xlink:href="#label" x="32" y="153"/>
+<text x="306" y="96">Pattern A</text><text x="306" y="192">Pattern B</text>
+<g font-size="16" fill="#4a6269"><text x="217" y="75">inheres in</text><text x="217" y="170">inheres in</text>
+<text x="474" y="78">concretises</text><text x="474" y="211">concretises</text></g>
+<g text-anchor="middle" fill="#a33e1e" font-family="Georgia,serif" font-size="24" font-style="italic"><text x="679" y="130">Keep</text><text x="679" y="159">upright</text></g>
+</g>
+</svg>

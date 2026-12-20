@@ -1,370 +1,393 @@
-# Chapter 2: Foundational Upper Ontologies (BFO, IAO, and Referent Tracking)
+# Basic Formal Ontology, information and reference
 
-> *"An ontology is not a mere data dictionary, a relational schema, or an entity-relationship diagram; it is a formal, axiomatic theory of the entities that exist within a domain of reality, their essential natures, and the objective dependency relations that bind them together. When computer science conflates the representation with the represented—mistaking syntax for reality—our automated systems inevitably drift, hallucinate, and collapse."*  
-> — Barry Smith & Werner Ceusters, *Ontological Realism and the Foundations of Information Systems*
+*“I have found the missing two,” the driver says. “Shall I bring them round?”*
 
----
+The clerk is about to say yes when she remembers that the van was carrying a second order for the same oil. “Which two have you found?”
 
-## 2.1 The Metaphysical Foundation of Computing
+This question opens a different line of inquiry. To count, we must decide what counts as one. To count again, we need some way of telling whether we have encountered the same thing twice. To credit the two cartons to the grocer, we need to know what connects these particular cartons, this driver and this act of delivery to this undertaking.
 
-Before software architects can design autonomous artificial intelligence systems capable of safely governing enterprise reality, they must resolve a foundational confusion that has haunted computer science since its inception: **the confusion between data modeling and ontology**.
+A small experiment will occupy us. Peel the label from one carton and put it on another. What has moved? There is a piece of paper at a new location. The words are still readable. The identity of the carton now carrying the paper is unchanged. The result of scanning it, however, may change at once.
 
-For more than four decades, enterprise computing has been dominated by purely syntactic modeling formalisms. Relational database schemas (SQL DDL), object-relational mapping (ORM) frameworks, XML Schema Definitions (XSD), JSON Schema, and Protocol Buffers are celebrated for their computational efficiency. Yet, from an ontological perspective, all such schemas are completely blind to reality. A relational schema can dictate with mathematical precision that a table named `Customer` possesses a foreign key pointing to a table named `Account`, and that a column named `balance` stores an IEEE 754 floating-point number. What the schema cannot express—and what relational calculus is mathematically incapable of declaring—is *what kind of entity in reality* these structures designate.
+> **The problem of this chapter**
+>
+> What must a description of the load preserve so that moving a label, copying a note and changing a creditor cannot be mistaken for one another?
 
-Is the `Customer` an autonomous biological human being? A legally incorporated corporate shell? A temporary browser cookie session? An aggregate of credit histories? 
+We shall use Basic Formal Ontology (BFO) to distinguish things that persist from processes in which they participate. The Information Artifact Ontology (IAO) will help us distinguish an inscription from what it says. Referent tracking will then let us ask which individual a sign was intended to pick out.
 
-Relational databases and object graphs are theories of **representation**, not theories of **being**. They define the structure of electronic containers, but remain entirely silent regarding the ontological nature of the contents. In human-operated software systems, this metaphysical void was bridged by human cognitive wetware: human clerks, programmers, and accountants interpreted the ambiguous columns and intuitively mapped the database records to their real-world referents. 
+These resources leave an important question open. If the two cartons are interchangeable and belong to the supplier, could the supplier simply allocate them to this order now? Keep that possibility in mind. It will matter when we return to the driver.
 
-However, with the deployment of autonomous Large Language Model (LLM) agents, this implicit human bridge collapses. An LLM operates exclusively as a probabilistic token generator, calculating $P(w_t \mid w_1, \dots, w_{t-1})$. It has no sensory embodiment in the physical world and no legal liability in the institutional world. If the enterprise architecture provides the agent with only a syntactic schema, the agent will treat database tables, physical delivery trucks, unmerged pull requests, and multi-million franc receivables as interchangeable alphanumeric strings. It will confidently attempt to settle a debt by executing an API call, or declare inventory dispatched because a JSON field changed from `"pending"` to `"shipped"`.
+## 2.1 The work of an upper ontology
 
-To build systems that do not hallucinate, we must ground software architecture in an **Upper Ontology**—a formal, axiomatic, domain-neutral metaphysical framework that defines the fundamental categories of reality.
+A warehouse manual can define a *dispatch unit* as whatever bears one shipping label. A quality inspector can define a *sample unit* as one unopened carton. If a pallet carries a single shipping label and forty cartons, the manual and the inspector give different answers to “How many units?” Both may be right.
 
-### 2.1.1 The Great Upper Ontology Debates: Why Realism Governs Enterprise Architecture
+An **upper ontology** supplies categories and relations that can be used across such domains. It gives us a way of asking whether the candidates are material wholes, collections, processes, qualities or information. A domain account must still identify which of these its users need to count.
 
-In the history of applied ontology, several competing top-level ontologies have emerged, reflecting fundamentally divergent philosophical traditions:
+### Why use BFO here?
 
-1. **Cyc (Lenat et al.)**: An enormous, common-sense knowledge base initiated in 1984. Cyc seeks to capture everyday human consensus knowledge. However, because it combines formal logic with common-sense heuristic generalizations, Cyc suffers from immense internal contradictions, computational tractability problems, and an inability to maintain rigorous formal boundaries.
-2. **DOLCE (Descriptive Ontology for Linguistic and Cognitive Engineering - Gangemi, Guarino et al.)**: Grounded in a *descriptive* and *cognitivist* philosophy. DOLCE does not attempt to model reality as it exists objectively; instead, it models the conceptual categories underlying human natural language and cognitive perception. While powerful for linguistic analysis, descriptive ontology introduces severe vulnerabilities when applied to autonomous mission-critical systems: human perception is inherently contradictory, vague, and prone to subjective error.
-3. **SUMO (Suggested Upper Merged Ontology - Pease et al.)**: A vast formal ontology merging various mid-level theories, mapped to WordNet. While formally rigorous in First-Order Logic, SUMO lacks a unified metaphysical theory of persistence and dependency, leading to category leakage between physical objects and abstract concepts.
-4. **Pure 4D Ontologies (IDEAS / ISO 15926 / Bunge-Wand-Weber)**: Grounded in radical *perdurantism*, where every entity—whether a human, a server, or a stone—is modeled as a four-dimensional spatiotemporal "worm" extending through spacetime. Under a pure 4D ontology, you never interact with an object, only with a temporal slice of an object. While elegant in relativistic physics, 4D perdurantism creates catastrophic cognitive and operational friction in business engineering: an invoice, a property title, or a legal debt cannot be held by an instantaneous temporal slice; it is held by an enduring person whose legal identity persists intact from year to year.
-5. **Basic Formal Ontology (BFO - Smith et al.)**: A strictly *realist*, domain-neutral upper ontology standardized as **ISO/IEC 21838-2**. BFO rejects both anti-realist linguistic skepticism and radical 4D perdurantism. It models reality as containing both enduring continuants and unfolding occurrents, bound by a mathematically rigorous theory of formal ontological dependence.
+BFO 2020, specified in ISO/IEC 21838-2:2021, is useful for this case because it gives separate accounts of persistence, participation and dependence. We need all three to explain how a carton can move, take part in more than one journey and bear different labels in succession. The standard does not define a consignment, a delivery term or a test of commercial acceptance.
 
-For mission-critical enterprise systems and autonomous agent governance, **BFO is the only upper ontology that provides an unshakeable foundation**. It maintains the objective independence of reality from linguistic models, preserves the legal and transactional identity of business continuants, and enforces strict boundaries between material carriers, informational specifications, and legal obligations.
+Consider the statement *The shipment is late*. A shipment might mean the goods still on the truck, their transport, or a promised performance. The goods have a location. The transport has a start and a duration. The performance has a due time fixed by the undertaking. A vehicle arriving at the right time with the wrong consignment makes these distinctions visible.
 
----
+### What a definition buys
 
-## 2.2 Basic Formal Ontology (ISO/IEC 21838-2) Deep Dive
+Try defining *late* for the transport of one specified load. Fix an arrival event, a place, a clock and a deadline. You can now disagree about whether the arrival took place, or which deadline applied. You have also made a useful discovery. A journey that never began has no arrival time to compare. If the grocer’s claim can remain unmet even in that case, a query that examines only completed journeys will miss some of the cases that matter most.
 
-At the absolute summit of Basic Formal Ontology sits the master universal `bfo:Entity`. By definition, everything that exists in the physical universe, in historical time, in institutional governance, or in digital storage is an instance of `bfo:Entity`.
+## 2.2 What persists and what unfolds
 
-Immediately beneath this universal root, BFO executes the foundational division of reality, known philosophically as the **Endurantist vs. Perdurantist Cut**:
+Call the dented carton beside the tailgate $c$. It was loaded at noon and unloaded at 14:05. We can ask about its location at each time while continuing to speak of that very carton. In BFO it is a **continuant**. By contrast, the journey has an early stretch, a stop and a final approach. These occupy different parts of the journey’s time. The journey is a **process**, one kind of **occurrent**.
 
-```text
-                               bfo:Entity
-                                   │
-         ┌─────────────────────────┴─────────────────────────┐
-         ▼                                                   ▼
-   bfo:Continuant                                      bfo:Occurrent
-    (Endurants)                                         (Perdurants)
- • Persists through time                             • Unfolds in time
- • Has no temporal parts                             • Has temporal parts (phases)
- • Wholly present at every instant                   • Never wholly present at any instant
- • Identity invariant across lifespan                • Extended across a temporal interval
-```
+![Selected branches under entity in BFO, including three kinds of continuant, processes and their boundaries.](../images/bfo.svg)
 
-### 2.2.1 Continuants (Endurants): Persistence Without Temporal Parts
+*Figure 2.1* Read each branch as “is a kind of” from right to left. The examples in the last column are instances. The diagram omits several branches, including temporal and spatiotemporal regions.
 
-A `bfo:Continuant` is an entity that persists through time while maintaining its complete self-identity from one instant to the next. Crucially, a continuant has **no temporal parts**. It is completely and wholly present at every single instant at which it exists.
+A dent can develop during transport without dividing the carton into a morning part and an afternoon part. Photographs taken at noon and two o’clock are two records of a continuant. The first hour of the journey, by contrast, is a temporal part of the journey itself.
 
-Consider a physical server blade (`srv-cloud-01`) mounted in a rack in our Geneva datacenter. The server at 10:00:00 UTC is not a "part" of the server; the *entire, complete server* is present at 10:00:00 UTC. At 11:00:00 UTC, the exact same server is wholly present. The server may gain or lose components—a failed ECC RAM module may be replaced, an NVMe SSD may be hot-swapped—yet the identity of the continuant persists through the change. 
+### A boundary case
 
-Continuants include:
-* Material objects: servers, network switches, delivery vehicles, human employees, paper documents.
-* Spatial regions: the physical volume of a server rack, the geographic footprint of a warehouse.
-* Deontic and social continuants: legal contracts, corporate debts, shareholder claims, regulatory holds.
-* Informational content: software blueprints, compiled algorithms, product master specifications.
+It is tempting to say that every occurrent goes on for a while. BFO also includes **process boundaries**. The end of the unloading is a useful example. Asking how long that end lasted confuses it with a final phase, such as lowering the tailgate. A timestamp written down by the driver is a further item again. It can be rounded to the minute while the boundary it purports to locate remains the same.
 
-Mathematically, the identity of a continuant across time is governed by **Axiom 2.1**:
-$$\forall c \in \text{Continuant}, \forall t_1, t_2 \in \text{Lifespan}(c) \implies c(t_1) = c(t_2)$$
+## 2.3 Identity through change
 
-### 2.2.2 Occurrents (Perdurants): Processes and Temporal Boundaries
+At noon carton $c$ stood in the depot. At 14:05 it stood on the grocer’s dock. If these locations are incompatible, why have we not contradicted ourselves by attributing both to one thing?
 
-A `bfo:Occurrent` is an entity that unfolds in time. Occurrents possess **temporal parts or stages**. An occurrent is never completely present at an instantaneous time point; it extends across a temporal interval.
+The answer lies in the relation we assert. Let $D$ denote the depot, $G$ the dock and $t_1,t_2$ the two observation times. We can write
 
-Consider the execution of an automated database backup script (`pg_dump`). The process begins at 02:00:00 UTC and terminates at 02:15:00 UTC. An instantaneous snapshot taken at 02:05:00 UTC does not contain the process; it captures merely a single instantaneous spatial cross-section. The period from 02:00 to 02:05 is a *proper temporal part* of the full 15-minute process occurrent.
+$$
+\operatorname{at}(c,D,t_1) \land \operatorname{at}(c,G,t_2),
+\qquad t_1 < t_2 .
+$$
 
-Occurrents include:
-* Physical causal processes: CPU instruction cycles, memory bus electrical fluctuations, fiber-optic light transmissions.
-* Human and institutional actions: a director signing a contract ($S_{2b.1}$), an accountant posting a journal entry, a court rendering a judgment ($S_{2b.2}$).
-* Temporal regions: the year 2026, the interval between invoice issuance and payment receipt.
-* Process boundaries: the exact microsecond an electrical breaker trips, the instantaneous commit moment of a database transaction.
+The same letter $c$ occurs twice. The times qualify its locations. Using the same letter records our judgement of identity. It supplies no evidence for that judgement. To justify it we might follow the carton continuously, check a distinctive tear across its taped seam, or inspect a chain of custody.
 
-### 2.2.3 The Architectural Cure for the Distributed State Problem
+### The vanishing carton
 
-This distinction between Continuant and Occurrent provides the definitive mathematical resolution to the eternal distributed systems debate between **Event Sourcing** and **Stateful Materialization**:
+Now let a wet box tear open. The driver transfers all twelve bottles into a spare box. At the dock the grocer says, “It is the same carton I ordered.” The driver objects, “I threw that carton away.” Which speaker is right?
 
-* **Event Logs (Kafka, Git Commit History, Append-Only Ledgers)** are strictly records of **Occurrents ($S_{1b}, S_{2b}$)**. Each log line records an event that occurred over a specific temporal interval.
-* **Databases (SQL Views, In-Memory State, File Systems)** are representations of **Continuants ($S_{1a}, S_{2a}, S_3$)**. They assert what currently endures at the present instant.
+For a packaging investigation the original box has been discarded. For a count of the twelve particular bottles, all twelve have travelled through. For an order priced in cartons of twelve, the buyer may have received one sale unit if the terms allow repacking. Three different criteria of identity have been invoked.
 
-When naive engineering architectures attempt to derive business logic without this ontological distinction, they succumb to the **Event-State Conflation Error**: treating an event as if it were an enduring entity, or treating an enduring institutional debt as if it were merely a transient messaging packet.
+The remedy is to give each question an object. Name the cardboard container, the bottles and the quantity specified by the order separately. Record the repacking as an event relating the old container, its contents and the new container.
 
----
+> **Identity test**
+>
+> Ask what could be replaced while the thing under discussion remained the same. Demand a second example in which that replacement would matter. The pair exposes a hidden choice of subject.
 
-## 2.3 The Mereotopology of Material Entities
+## 2.4 Objects, parts and aggregates
 
-Within the realm of Continuants, BFO establishes a foundational division between entities that exist independently and those that depend on others. An `IndependentContinuant` is an entity that does not require another entity in order to exist (it does not inhere in a bearer). The preeminent class of independent continuants is **Material Entity (`bfo:MaterialEntity`)**.
+A warehouse worker points at a load and says, “Take the left half.” Before moving anything, try three interpretations of that instruction. Each involves a different relation between a whole and its parts.
 
-In complex enterprise architectures, physical computing assets cannot be treated as undifferentiated points in space. We must rigorously model their physical topology, containment relations, and parthood structure using **Mereotopology** (the formal union of mereology—the logic of parts and wholes—and topology—the logic of boundaries and spatial connections).
+![A single carton, an uncut portion demarcated through a carton and a group of four cartons.](../images/parts.svg)
 
-BFO divides Material Entities into three distinct mereological categories:
+*Figure 2.2* An object, a fiat object part and an object aggregate. The dashed plane marks a chosen division through a continuous panel. The gaps in the group separate distinct objects.
 
-```text
-                     bfo:IndependentContinuant
-                                 │
-             ┌───────────────────┴───────────────────┐
-             ▼                                       ▼
-    bfo:MaterialEntity                     bfo:ImmaterialEntity
-             │                             (Spatial regions, boundaries)
-   ┌─────────┼─────────┐
-   ▼         ▼         ▼
- Object  Fiat Part  Aggregate
-```
+**Object.** Take a single empty carton with its seams intact. Its construction gives it enough physical unity for us to lift it by one edge. The edges can survive a change of label. The membership of a dispatch list has little to do with that unity.
 
-### 1. Object (`bfo:Object`)
-An `Object` is a causally unified material entity whose external boundaries are defined by physical discontinuities (interfaces) with the surrounding environment. An object is held together by internal physical forces—covalent bonds, electromagnetic attraction, mechanical fasteners—that are stronger than the forces binding it to neighboring entities.
-* *Enterprise Examples*: A single bare-metal server chassis, a physical hard drive, an optical network cable, an employee, a pallet of pharmaceutical cartons.
-* *Mereological Rule*: If you physically move an Object, its parts move with it because of internal causal cohesion.
+**Fiat object part.** Mark the left half of the lid panel with chalk. There was no seam along the line. We have selected a portion of the panel by drawing a boundary through it. Rubbing out the chalk removes a guide to that boundary. Cutting the panel along the line would be a distinct intervention.
 
-### 2. Fiat Object Part (`bfo:FiatObjectPart`)
-A `Fiat Object Part` is a sub-portion of a material entity whose boundaries are **not** demarcated by physical discontinuities, but rather by human, legal, administrative, or computational fiat.
-* *The Silicon Insight*: This concept is of paramount importance in systems engineering. An allocated 500GB partition on a 2TB NVMe solid-state disk is a Fiat Object Part. There is no physical wall inside the silicon chip separating the flash memory cells of that partition from the rest of the drive; the boundary exists purely by virtue of the operating system's partition table and filesystem driver. 
-* *Other Enterprise Examples*: A virtual machine's allocated memory slice in RAM, a geographic sales territory, the left half of a printed bill of lading, the airspace above an enterprise warehouse.
-* *Mereological Rule*: A Fiat Object Part cannot exist independently of the host Object of which it is a fiat portion. Destroying the physical NVMe drive ($S_{1a.1}$) instantaneously annihilates all fiat partitions ($S_{1a.2}$) hosted upon it.
+**Object aggregate.** Take the four separate cartons on the left of the pallet. They form a collection of objects. Remove one and we can still ask which three remain. Whether the revised load counts as the same consignment depends on how the consignment was individuated.
 
-### 3. Object Aggregate (`bfo:ObjectAggregate`)
-An `Object Aggregate` is a material entity composed of multiple distinct Objects that form an operational or structural whole, without being physically fused together.
-* *Enterprise Examples*: A server rack containing 16 independent blade servers, a Kubernetes cluster distributed across three datacenters, a fleet of 50 delivery vans, the physical inventory of a warehouse.
-* *Mereological Rule*: An Object Aggregate depends for its existence upon the existence of its constituent members. If all 16 blade servers are dismantled, the server rack aggregate ceases to exist.
+### A useful trap
 
-### Operational Guardrails Derived from Mereotopology
+The left half of an ordered list might select the last two cartons unloaded. Nothing in that description places either carton on the left of a pallet. Before using a spatial term in a data model, ask whether it locates a portion of matter, selects members of a collection or simply specifies positions in a representation.
 
-By hardcoding this mereological classification into our autonomous agent execution environments, we establish deterministic safety gates:
-* If an LLM agent receives an instruction to *"Reformat Partition C:"*, Zone B evaluates the target as a **Fiat Object Part ($S_{1a.2}$)**: this is an informational and software-level occurrent that can be executed via operating system drivers.
-* If an agent receives an instruction to *"Decommission Server Chassis srv-01"*, Zone B evaluates the target as an **Object ($S_{1a.1}$)**: this is a physical operation requiring physical detachment of cables, and cannot be accomplished by sending shell commands. The gate intercepts the command and prevents dangerous hallucinations.
+## 2.5 Dependence and measurement
 
----
+Set the carton on a scale. The display reads 12.4 kg. Print the ticket and remove the carton. The ticket continues to say 12.4 kg while the scale returns to zero. The exercise separates three things that are often grouped under *weight* in a warehouse.
 
-## 2.4 The Formal Theory of Ontological Dependence
+The carton is an **independent continuant**. It can bear qualities and carry texts. Its own existence involves neither inhering in a bearer nor being concretised by a pattern. Its mass, by contrast, is a **quality** of this particular object. And there is a measurement datum that purports to report that mass at a time in a unit. The carton has its mass before anyone measures it. A faulty instrument can produce a perfectly legible ticket.
 
-The most transformative contribution of Basic Formal Ontology to software engineering is its rigorous formalization of Edmund Husserl’s theory of **Ontological Dependence**.
+### Specific dependence
 
-While independent continuants exist autonomously, the vast majority of enterprise concepts—contracts, debts, stock quantities, temperatures, roles, and software code—are **Dependent Continuants**. They cannot exist in empty space; they must be borne by or inhere in an independent entity.
+The mass of this carton depends on that very carton. If the grocer hands us another carton of equal mass, we have two bearers with matching values. We have no reason to say that one particular quality has travelled from the first carton to the second. This dependence on particular bearers is what *specific* marks.
 
-BFO splits dependent continuants into two mutually exclusive, fundamentally different categories: **Specifically Dependent Continuants (SDC)** and **Generically Dependent Continuants (GDC)**.
+One must be careful with the singular. The distance between two cartons, treated as a relational quality, depends on both of them. The rule “every specifically dependent continuant has exactly one bearer” would exclude this case. BFO distinguishes a relational quality from a quality such as the mass of a single carton.
 
-```text
-                      bfo:Continuant
-                            │
-         ┌──────────────────┴──────────────────┐
-         ▼                                     ▼
-bfo:IndependentContinuant            bfo:DependentContinuant
-(Material Objects, Hardware)                   │
-                         ┌─────────────────────┴─────────────────────┐
-                         ▼                                           ▼
-            Specifically Dependent                      Generically Dependent
-            (Qualities, Roles, Debts)                   (ICEs, Software Blueprints)
-            • Specific Inherence relation               • Generic Concretion relation
-            • Locked to EXACTLY ONE bearer              • Can migrate across bearers
-            • Stratum S₂a (Institutional)               • Stratum S₃ (Informational)
-```
+### Why a value needs a subject
 
-### 2.4.1 Specifically Dependent Continuants (SDC) and the Inherence Relation
+The scale operator now weighs the same box after removing a broken bottle. The second ticket reads 11.4 kg. Which ticket should we keep? Both can be accurate. The word *current* in a report must be relative to a time, and a historical question must specify whether the carton still contained the bottle.
 
-A `bfo:SpecificallyDependentContinuant` is an entity that depends for its existence upon **one specific, unique independent continuant**. The foundational relation binding an SDC to its bearer is called **Inherence**:
+A useful measurement record identifies the object measured, the quality, the value and unit, the occasion and the procedure. There is a further practical reason to preserve the procedure. If both tickets were printed after a single weighing, they tell us far less about the reliability of the instrument than two independent weighings would.
 
-$$\text{inheres\_in}(s, i)$$
+## 2.6 The person who signs
 
-The defining metaphysical law of inherence is **Non-Migratability** (first formulated by Aristotle in *Categories* 1a20):
-> An SDC cannot migrate from one bearer to another. If its specific bearer ceases to exist, the SDC is permanently extinguished.
+The driver hands a terminal to Lea, who is standing beside the grocer. Lea can write her name. She is employed by the shop. This morning she is authorised to acknowledge custody. Which of these facts would change if the grocer withdrew the authorisation at lunch?
 
-Mathematically, this is formalized in **Axiom 2.2**:
-$$\forall s \in \text{SDC}, \exists! i \in \text{IndependentContinuant} : \text{inheres\_in}(s, i) \land (\forall t \in \text{Lifespan}(s) \implies \text{inheres\_in}(s, i, t))$$
+BFO calls certain dependent continuants **realizable**. They can be present even while no process is realising them. A distinction among them helps to explain what Lea can do, what an instrument is for, and what an institution permits her to do.
 
-SDCs are subdivided into two major families:
+| Kind | Example | What would realise it? |
+| --- | --- | --- |
+| Disposition | The bottle’s fragility | Its breaking under impact |
+| Function | The scale’s designed capacity to weigh | A weighing |
+| Role | Lea’s role as receiving clerk | Her receiving goods in that capacity |
 
-#### 1. Qualities (`bfo:Quality`)
-A Quality is an SDC that is fully manifested and actualized at every moment of its existence. It does not require any special process to be realized.
-* *Systems Examples*: The physical operating temperature of a CPU die (72°C), the electrical voltage across a CMOS circuit (1.2V), the mass of a delivery package (4.2 kg), the physical color of an optical fiber connector.
+A function in BFO is a special kind of disposition. An artefact’s design helps explain why a capacity counts as a function. The scale may also hold the office door open. That successful use gives us no evidence that its maker designed it as a doorstop.
 
-#### 2. Realizable Entities (`bfo:RealizableEntity`)
-A Realizable Entity is an SDC that is not continually manifested. Instead, it exists as a latent capacity, disposition, or normative status that is only manifested when triggered by a specific process occurrent. Realizable entities include:
+### Role, permission and evidence
 
-* **Dispositions (`bfo:Disposition`)**: Natural, causal potentials grounded in the physical material qualities of the bearer. A hard drive has the *disposition to fail* when heated above 60°C. An optical fiber has the *disposition to transmit light* at 100 Gbps. The disposition exists even when the server is powered off; it is realized only during active runtime occurrents.
-* **Functions (`bfo:Function`)**: Dispositions that an entity possesses because it was intentionally designed, engineered, or selected to serve an objective. A network router has the *function to route IP packets*. An encryption algorithm implementation has the *function to generate ciphertexts*.
-* **Roles (`bfo:Role`)**: Contingent, normative, or social statuses that an independent continuant acquires within a specific social, institutional, or legal context. 
+A role depends on circumstances the bearer need not always be in. Lea can resign without a change to her hand. Her particular receiving role can end and another employee can take up the same office. An account called *receiving* might remain unchanged throughout.
 
-### 2.4.2 The Ontological Anatomy of Deontic Roles ($S_{2a.2}$)
+Authority needs a finer description. Suppose Lea can acknowledge custody but only the grocer can accept a shortage in full satisfaction. Lea’s signature may then provide evidence of a handover and still leave two cartons due. Even perfect identification of the signer cannot tell us which consequence follows.
 
-Of all realizable entities, the **`bfo:Role`** is the master key to modeling institutional reality ($S_2$).
+> **Question for the modeller**
+>
+> Which record would show who used the terminal? Which rule would show what that person could do at that time? A single username cannot answer both questions on its own.
 
-A role does not exist because of the physical makeup of its bearer. An employee does not have the role of *Chief Executive Officer* or *Purchasing Director* because of their biological DNA. The role exists purely because a formal institutional framework ($S_{2a.1}$) designated that human being as the bearer of specific rights, duties, and powers.
+## 2.7 One instruction, two sheets
 
-Crucially, **a Deontic Role is a Specifically Dependent Continuant**:
-* It inheres *specifically* in that individual human being or legal organization ($a \in \mathcal{H}$).
-* It cannot float through the network as an abstract payload.
-* If the director resigns or passes away, that specific bearer's role is extinguished. (A new role may subsequently be created and bound to the successor).
+The packing clerk prints the instruction *Keep upright* on two labels. She pastes one on a carton and leaves the other on the desk. Pick up the second label. What have you picked up that the first label does not share?
 
-This distinction eliminates one of the most widespread bugs in enterprise software: **the confusion between a user account and an institutional role**. A user account in Active Directory or LDAP is an informational record ($S_3$); the authority to sign a financial binding agreement is a deontic role inhering in a biological human being ($S_{2a.2}$). Treating the username as the authority allows compromised credentials to commit unauthorized corporate acts without human intentionality.
+You have a second piece of paper with a second arrangement of ink. The two arrangements can instantiate the same pattern. For the purpose of following the packing instruction, both can convey the same content. BFO uses **generic dependence** to capture how one such content can be present by way of different bearers.
 
----
+![Two separate sheets bear two printed patterns. Both patterns concretise the content Keep upright.](../images/copies.svg)
 
-## 2.5 The Information Artifact Ontology (IAO)
+*Figure 2.3* Each particular pattern inheres in its own sheet. Both concretise the instruction. Read the two relations separately before following a path across the diagram.
 
-If legal roles and physical qualities inhere specifically in single bearers, how do we formally model computer software, database schemas, books, legal statutes, and algorithms? 
+### What a copy preserves
 
-A software program or an invoice specification is clearly not tied to a single physical bearer. A compiled binary can be copied to ten thousand servers simultaneously. If datacenter A is destroyed by a fire, the software does not die; it continues executing on datacenter B.
+The content is a **generically dependent continuant**. Each pattern, considered as a quality of its printed sheet, is specifically dependent. To say that the pattern *concretises* the content relates these two kinds of entity. The sheet bears the pattern. The physical sheet and the repeatable content have different identity conditions.
 
-To solve this, BFO introduces the third branch of continuants: **Generically Dependent Continuants (GDC)**. To operationalize GDCs for information systems, Barry Smith, Alan Ruttenberg, Werner Ceusters, and colleagues created the **Information Artifact Ontology (IAO)**.
+Tear up the spare. One pattern is lost while the other still conveys the instruction. Translate the words into French and print them again. A new question arises. Are we preserving a string of characters, the wording of an edition, or an instruction for handling a load? We can preserve what the handler is being asked to do while changing both language and typography. For an investigation of which exact warning was printed, that difference matters.
 
-IAO defines the universal **`iao:information content entity` (ICE)** as a Generically Dependent Continuant that satisfies the fundamental philosophical condition of **Aboutness (Brentano’s Intentionality)**.
+## 2.8 Aboutness and error
 
-### 2.5.1 Brentano’s Thesis: What Makes Data "Information"?
+A folded note turns up in the cab. It says, “The grocer took all forty cartons at 14:05.” Suppose the first handover comprised thirty-eight. Does the note cease to be about that handover because it gets the count wrong?
 
-In 1874, the Austrian philosopher Franz Brentano published *Psychology from an Empirical Standpoint*, introducing the concept of **Intentionality**:
-> *"Every mental phenomenon is characterized by what the Scholastics of the Middle Ages called the intentional (or mental) inexistence of an object, and what we might call... reference to a content, direction toward an object."*
+The Information Artifact Ontology introduces **information content entity** (ICE) for generically dependent content with a relation of aboutness. The distinction allows us to ask what the note concerns before deciding whether the assertion it contains is accurate. In the present case we can identify the recipient and the handover independently of the number written on the note.
 
-IAO translates Brentano’s thesis into information science: **A sequence of bytes on a storage medium is not an information content entity unless it is *about* something in reality.**
+### Two relations, two opportunities for error
 
-Consider a pattern of magnetic charges on an old magnetic tape. If that pattern was generated by random thermal noise, it has no referent. It is not about anything. It is merely a physical quality ($S_1$) of the tape. However, if that pattern was written by an analog-to-digital converter capturing a human voice reciting a contractual agreement, the pattern bears an Information Content Entity ($S_3$): it is *about* the spoken words and the legal promises made.
+Let $u$ stand for a printed pattern, $i$ for the report it conveys and $h$ for the handover. In a simplified notation, with time held fixed, the situation includes
 
-Mathematically, an ICE requires a dual relation:
-1. **Physical Grounding**: It must be generically borne by at least one material entity (an `information bearing entity` / $S_{1a.2}$):
-   $$\forall \iota \in \text{ICE}, \forall t, \exists c \in \text{MaterialEntity} : \text{is\_borne\_by}(\iota, c, t)$$
-2. **Semantic Grounding**: It must satisfy the relation of aboutness pointing to an entity in reality:
-   $$\forall \iota \in \text{ICE}, \exists e \in \text{Entity} : \text{is\_about}(\iota, e)$$
+$$
+\operatorname{concretises}(u,i)
+\land \operatorname{about}(i,h) .
+$$
 
-### 2.5.2 The Inherence vs. Generic Dependence Matrix
+A printing defect can make the text unreadable. A counting defect can leave the text perfectly legible and the report false. Reprinting helps in the first case. In the second it gives us a better copy of the same mistake.
 
-The fundamental differences between Specific Inherence (which governs physical qualities and legal duties) and Generic Dependence (which governs data and code) are summarized below:
+### Can a report describe a handover that never occurred?
 
-| Ontological Dimension | Specifically Dependent Continuant (SDC) | Generically Dependent Continuant (GDC / ICE) |
-| :--- | :--- | :--- |
-| **BFO Category** | `bfo:SpecificallyDependentContinuant` | `bfo:GenericallyDependentContinuant` |
-| **Foundational Relation** | `inheres_in(s, i)` | `is_borne_by(g, i)` |
-| **Bearer Multiplicity** | Exactly **one** bearer across lifespan | **One or many** bearers simultaneously |
-| **Migratability** | **Non-migratable**. Cannot leave bearer | **Migratable**. Copies effortlessly across media |
-| **Duplication Semantics** | Duplicating bearer does not duplicate SDC | Duplicating bearer creates new carrier, same ICE |
-| **Enterprise Examples** | Deontic duties, legal roles, CPU temperature | Software binaries, invoices, schemas, PR diffs |
-| **Stratum Mapping** | Stratum $S_{2a}$ (Institutional) & $S_1$ (Qualities) | Stratum $S_3$ (Informational Plane) |
+Suppose the note mentions a *second* handover at 14:06. Nobody came back. In the previous example a real handover was misdescribed. In this one we cannot simply introduce a second actual handover as the object of the relation. Doing so would treat the assertion as proof of the event it asserts.
 
-### 2.5.3 The Tripartite Division of Information Entities ($S_{3b}, S_{3a}, S_{3c}$)
+One can still identify the note, its author, the grocer and the order. We can record that somebody asserted a second handover and investigate the reference separately. Smith and Ceusters’s work on aboutness examines precisely why a complex representation deserves more careful treatment than a single yes-or-no verdict on the whole document.
 
-IAO establishes three distinct subclasses of Information Content Entities, providing the exact architectural foundation for our Tri-Stratum Informational Plane:
+## 2.9 Three uses of a mark
 
-```text
-               iao:information content entity (S₃)
-                                │
-         ┌──────────────────────┼──────────────────────┐
-         ▼                      ▼                      ▼
-  Directive ICE (S₃b)    Descriptive ICE (S₃a)   Designative ICE (S₃c)
-  • World-to-word        • Word-to-world         • Pure identification
-  • Blueprints & Plans   • Evidence & Truth-vals • URIs, SKUs, Hashes
-```
+The grocer writes *40* in three places. In the quantity column of an order she is asking for forty cartons. On a tally she is reporting how many she counted. Beside the word *Bay* she is identifying a place. A scanner may read all three marks with equal accuracy.
 
-#### 1. Directive Information Entities ($S_{3b}$ / Formulations)
-Directive ICEs possess a **world-to-word direction of fit** (Anscombe 1957, Searle 1969). They do not describe how the world currently is; they serve as specifications, algorithms, or commands dictating how the world *ought to be transformed*:
-* `iao:plan specification`: A formal representation of an intended workflow consisting of operational steps, input constraints, and ordering rules (e.g., a GitHub Actions workflow, an orchestration ledger).
-* `iao:action specification`: A representation of a single executable operation (e.g., a shell command, a SQL mutation query, a REST POST payload).
-* `iao:objective specification`: A representation of a desired state of affairs that serves as the termination condition for a process (e.g., an automated test assertion, a business SLA).
+The three-stratum model uses a further distinction within $S_3$ to say what work a piece of content is doing. This is the book’s way of organising the case. IAO supplies relevant terms, including *directive information entity* and *measurement datum*. Its taxonomy has other branches and purposes.
 
-#### 2. Descriptive Information Entities ($S_{3a}$ / Propositions)
-Descriptive ICEs possess a **word-to-world direction of fit**. They serve as truth-apt assertions, measurement records, and empirical observations reporting how reality has actually manifested:
-* `iao:measurement datum`: A recorded observation consisting of a numerical scalar value paired with an authoritative unit of measurement (e.g., `84.88%`, `12ms`, `10.5 kg`).
-* `iao:report`: A structured descriptive artifact aggregating observations over a process occurrent (e.g., a security scan receipt, an audit log).
-* `iao:truth value`: A formal evaluation emitted by a validation engine asserting whether a proposition corresponds with reality (`PASS`, `FAIL`, `L1_ESCALATE_S2B`).
+| Use | An example from the load | What could go wrong? |
+| --- | --- | --- |
+| Descriptive $S_{3a}$ | “I counted forty.” | The assertion can be false. |
+| Directive $S_{3b}$ | “Deliver forty.” | The instruction can be ignored. |
+| Designative $S_{3c}$ | “Bay 40” | The sign can pick out the wrong bay. |
 
-#### 3. Designative Information Entities ($S_{3c}$ / Representational Units)
-Designative ICEs are non-descriptive, atomic symbols whose sole functional role is to uniquely identify an entity in reality:
-* `iao:identifying symbol`: Proper names, UUIDs, Git commit SHA-256 digests, International Standard Book Numbers (ISBN), and GTIN barcodes.
+### Direction of fit
 
----
+When the tally disagrees with the load, a competent observer rechecks the tally. When a packing instruction calls for forty and the packer has assembled thirty-eight, the packer ordinarily adds two. The direction in which a discrepancy calls for correction is a useful clue to the distinction between description and direction.
 
-## 2.6 The Ceusters-Smith Referent Tracking Framework (RT)
+It is a clue with limits. If a clerk has mistyped a directive, changing the instruction itself may be the right response. One must first determine which requirement governs the task. A draft handling instruction can express exactly what its writer wants before anybody has adopted it.
 
-In 2005, Werner Ceusters and Barry Smith published *Referent Tracking: An Architectural Framework for Medical Information Systems*. The impetus was an alarming realization: in modern hospital information systems, thousands of medical errors, patient misidentifications, and fatal drug interactions occur not because doctors lack medical knowledge, but because software systems confuse **the representation of a patient** with **the physical patient**.
+A single form often contains all three uses. If a bay number occurs inside an instruction printed beneath a count, asking whether the *document* is descriptive or directive loses the interesting structure. Examine the components, then ask what was done with the form when it was issued.
 
-In this treatise, we recognize that **autonomous AI agents are suffering from the exact same crisis as early healthcare IT**. 
+## 2.10 Following a particular
 
-When an LLM agent executes a reasoning loop, it generates alphanumeric tokens. In an ungoverned agent architecture, if the LLM emits `"supplier_id": "SUPP-0482"`, the database executes the query without question. If `"SUPP-0482"` was hallucinated by the model's stochastic attention mechanism, the database either fails closed (crashing the pipeline) or, far worse, silently matches an unintended third-party account, transferring funds or leaking sensitive data.
+The driver reads out *C17*. Unfortunately both depots have a carton C17. One clerk asks for the depot. Another asks for the date. A third asks whether the code was fixed to a carton or to the reusable cage in which it travelled. Each question excludes a different source of error.
 
-Referent Tracking solves this by establishing a rigorous **Epistemic Classification of Identifiers**. Before any designative symbol ($S_{3c}$) generated in Zone A is allowed to cross into Zone C for state execution, the deterministic gate in Zone B evaluates it against the **Ceusters-Smith Referent Tracking Matrix**:
+Ceusters and Smith developed **referent tracking** for electronic health records. The motivating distinction travels well. A code for a kind of thing tells us what sort of thing we encountered. An identifier assigned to a particular should let us refer to that very individual again. The original framework uses instance unique identifiers (IUIs) and records their assignment. We shall borrow the distinction without assuming the depots already operate such a system.
 
-```text
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ CEUSTERS-SMITH REFERENT TRACKING MATRIX FOR AUTONOMOUS SYSTEMS                         │
-├────────────────────┬─────────────────────┬───────────────────┬─────────────────────────┤
-│ UNIT KIND          │ ONTOLOGICAL STATUS  │ LOGICAL MEANING   │ GATE ACTION (ZONE B)    │
-├────────────────────┼─────────────────────┼───────────────────┼─────────────────────────┤
-│ RRU                │ Grounded Truth      │ Designates a real,│ ADMISSIBLE              │
-│ (Referring Unit)   │                     │ verified entity e │ Forward to Zone C       │
-├────────────────────┼─────────────────────┼───────────────────┼─────────────────────────┤
-│ UNRU               │ Epistemic Void      │ Syntactically OK, │ UNVERIFIABLE            │
-│ (Unknown Unit)     │                     │ referent unproved │ Halt via Axiom 4       │
-├────────────────────┼─────────────────────┼───────────────────┼─────────────────────────┤
-│ RNRU               │ Alias / Synonym     │ Points to already │ RECONCILE               │
-│ (Redundant Unit)   │                     │ tracked entity    │ Map to Canonical RRU    │
-├────────────────────┼─────────────────────┼───────────────────┼─────────────────────────┤
-│ NRU                │ AI Hallucination    │ Zero referent in  │ REFUSED_INVALID         │
-│ (Non-Referring)    │                     │ reality (noise)   │ Immediate Hard Block    │
-└────────────────────┴─────────────────────┴───────────────────┴─────────────────────────┘
-```
+![Two local codes converge on one carton, while the same bare code issued at another depot points elsewhere.](../images/identifiers.svg)
 
-### 1. Referring Representational Unit (RRU)
-An `RRU` is an identifier that is formally guaranteed to designate exactly one existing entity $e$ within the domain of reality $\mathcal{E}$.
-* *System Concrete*: An Odoo customer UUID that exists in the PostgreSQL primary database, verified by an active read-lock.
-* *Zone B Gate Behavior*: **ADMISSIBLE**. The transaction payload is permitted to proceed to Zone C for execution.
+*Figure 2.4* One individual can acquire several local names. Conversely, the same characters can name different individuals in different registers. Each arrow represents an assignment supported by evidence.
 
-### 2. Unknown Referring Representational Unit (UNRU)
-An `UNRU` is an identifier that conforms perfectly to syntactic requirements (e.g., matches an ISO UUID regex), but the system has not yet verified whether its real-world referent exists.
-* *System Concrete*: A tracking reference extracted from an unverified inbound customer email. The syntax is plausible, but our logistics database contains no record of shipment.
-* *Zone B Gate Behavior*: **UNVERIFIABLE**. Under our **Axiom 4 (Epistemic Hygiene)**, the gate strictly forbids assuming non-existence or coercing the field to empty/zero. The transaction is placed in a designated quarantine state pending authoritative sensor verification.
+### What an assignment records
 
-### 3. Redundant Referring Representational Unit (RNRU)
-An `RNRU` is an identifier that successfully designates an entity, but that entity is already tracked within the enterprise knowledge base by another, canonical RRU.
-* *System Concrete*: An external accounting invoice references a supplier using their European VAT code `CHE-109.876.543`, while our internal master ledger tracks the same entity under `PARTNER-0091`.
-* *Zone B Gate Behavior*: **RECONCILE**. The gate intercepts the payload, resolves the alias through the canonical identity graph, substitutes the canonical RRU, and prevents database identity fragmentation.
+An identifier practice needs an issuer, a scope, a target and an occasion of assignment. If identifiers are reused, it also needs the period in which an assignment applies. A record of the person who made the assignment helps us investigate a mistake.
 
-### 4. Non-Referring Representational Unit (NRU)
-An `NRU` is an identifier that purports to designate an entity, but which corresponds to **no entity in reality**. In philosophical logic, this is an empty name (like "Pegasus" or "the present King of France"). In modern computer science, **this is the exact mathematical definition of an AI Hallucination**.
-* *System Concrete*: An LLM agent generates a database update referencing a product barcode `GTIN-7640123456789`. A read against the master product catalog proves that this barcode has never been issued and corresponds to zero physical products.
-* *Zone B Gate Behavior*: **REFUSED_INVALID**. The gate immediately terminates the execution attempt, logs the security violation, and prevents catastrophic database corruption.
+Two consequences follow. First, the same carton can return to the depot and receive a different local number. Combining counts by string alone will count it twice. Second, two cartons can arrive bearing the same characters. Grouping by those characters will lose a carton. Neither failure requires a mistyped character. Both arise from forgetting the practice within which the sign had a use.
 
-By constructing your software gates around Referent Tracking, **you mathematically eliminate LLM hallucinations from ever touching production state**. The model may hallucinate in Zone A, but Zone B acts as an impenetrable semantic filter.
+## 2.11 Unresolved, mistaken or empty?
 
----
+The clerk cannot find *C17* in the local register. One possibility is that the carton came from the other depot. Another is that an operator typed a code from a training exercise and came to believe that there was an extra carton in the van. An unsuccessful lookup fits either story.
 
-## 2.7 Formal Axiomatization in First-Order Logic
+Smith and Ceusters distinguish representational units according to whether reference succeeds and how failure is understood. The following terminology comes from their 2015 paper on aboutness, page 4. The examples assume that we know the history in each case.
 
-To conclude this foundational chapter, we formalize the upper ontological invariants into an unyielding, axiomatic First-Order Logic system. These axioms are not merely philosophical statements; they are the exact logical specifications implemented by our deterministic gate scripts (`classify_and_gate.py`).
+| Term | What it means in the example |
+| --- | --- |
+| RRU · Referring representational unit | The name picks out the particular carton intended. |
+| NRU · Non-referring representational unit | The putative name fails to pick anything out. |
+| UNRU · Unrecognised non-referring representational unit | The clerk still believes in the supposed extra carton. |
+| RNRU · Recognised non-referring representational unit | The clerk has established how the fictitious extra carton arose. |
 
-### Axiom 2.1 (Continuant Temporal Self-Identity)
-A continuant $c$ maintains its self-identity across every instant $t$ of its existence. It has no temporal parts.
-$$\forall c \in \text{Continuant}, \forall t_1, t_2 \in \text{Lifespan}(c) \implies c(t_1) = c(t_2)$$
+### Why the distinction matters
 
-### Axiom 2.2 (Specific Inherence / Non-Migratability)
-A specifically dependent continuant $s$ inheres in exactly one independent continuant $i$ throughout its entire lifespan and can never migrate to another bearer:
-$$\forall s \in \text{SDC}, \exists! i \in \text{IndependentContinuant} : \text{inheres\_in}(s, i) \land (\forall t \in \text{Lifespan}(s) \implies \text{inheres\_in}(s, i, t))$$
+The last two rows refine the second. They presuppose failure of reference. A clerk who has yet to check a perfectly good code is in a different position. In our register we can write *unresolved* to express the present state of the investigation. That tells a later clerk where to resume without deciding whether any carton exists.
 
-### Axiom 2.3 (Role Contingency and Inherence)
-A role $r$ is a specifically dependent realizable entity whose existence is contingent upon a social, institutional, or legal context $C$. If the context dissolves or the bearer dies, the role is extinguished:
-$$\forall r \in \text{Role}, \exists i \in \text{IndependentContinuant}, \exists C \in \text{Context} : \text{inheres\_in}(r, i) \land \text{Requires}(r, C)$$
+Now imagine that the clerk has verified two genuine names for the same carton. Both can refer successfully. A cross-reference preserves the history of both assignments. Marking one name as empty would erase the very information that explains how the apparent extra unit entered the count.
 
-### Axiom 2.4 (Generic Dependence of Information Content)
-An Information Content Entity $\iota$ requires at least one physical carrier $c$ to be borne at any instant $t$, but is not locked to any specific carrier, and may be borne by multiple distinct carriers simultaneously:
-$$\forall \iota \in \text{ICE}, \forall t \in \text{Lifespan}(\iota), \exists c \in \text{MaterialEntity} : \text{is\_borne\_by}(\iota, c, t)$$
+> **A further possibility**
+>
+> The driver reads the code of a real carton belonging to the other order. Reference succeeds in the issuer’s register. The proposed allocation is wrong. A lookup that checks only for existence cannot discover this error.
 
-### Axiom 2.5 (The Referent Grounding Principle)
-A designative representational unit $u \in S_{3c}$ generated by an autonomous computational agent is deemed valid for operational execution if and only if it is an RRU mapping to a verified entity $e$ in the extension of reality $\mathcal{E}$:
-$$\text{Valid}(u) \iff u \in \text{RRU} \land \exists e \in \mathcal{E} : \text{designates}(u, e)$$
+## 2.12 The life of an instruction
 
-### Axiom 2.6 (Blueprint Inertness / Non-Enactment)
-An informational directive specification $\delta \in S_{3b}$ possesses zero causal or institutional force to create a deontic bond $o \in S_{2a.2}$ without the execution of a formal enacting social act $\alpha \in S_{2b.1}$ by an authorized human principal:
-$$\forall \delta \in \text{DirectiveICE}, \neg\exists o \in \text{DeonticRole} : \text{enacts}(\delta, o) \text{ unless } \exists \alpha \in \text{EnactmentAct}$$
+At 09:00 the supplier’s transport manager issues an instruction authorising delivery to a side door. At 11:00 she revokes the authorisation by the procedure the firm has adopted. A driver who left at ten still has the printed instruction. At noon he consults it and drives to the side door.
 
-### Proposition 2.8 (The Non-Equivalence of Execution and Settlement)
-For any computational process $\pi \in S_{1b}$ designed to discharge a directed deontic obligation $o = \langle \phi, b, a, \kappa \rangle \in S_{2a.2}$, the successful execution of process $\pi$ does not logically imply the settlement of obligation $o$:
-$$\text{exec}(\pi) = \text{OK} \not\vdash \text{Settled}(o)$$
-Settlement occurs if and only if an authoritative lineage-independent sensor $\mathcal{S}$ confirms that the resulting state of reality satisfies the formal settlement lock tuple $\kappa = \langle L, M, R, C \rangle$.
+Is the instruction still in existence? A hurried answer either deprives the driver of something he plainly read, or leaves the manager unable to withdraw an authority without destroying every sheet. The question has fused two histories.
 
----
+![The authorisation ends at eleven. The paper survives and is consulted at noon.](../images/revocation.svg)
 
-## 2.8 Chapter Summary & Architectural Checklist
+*Figure 2.5* A surviving copy can influence conduct after its authority has ended. The example assumes that revocation takes effect on entry in the register, without prior notice to the driver.
 
-1. **Upper Ontology Precedes Architecture**: Never begin a distributed systems or AI agent project with a relational database schema. Ground the domain in **Basic Formal Ontology (ISO/IEC 21838-2)**.
-2. **Continuants vs. Occurrents**: Clearly separate enduring state (Continuants / $S_1, S_2, S_3$) from unfolding processes (Occurrents / Event Sourcing / $S_{1b}, S_{2b}$).
-3. **Respect Mereology**: Distinguish maximal independent Objects from Fiat Object Parts (like disk partitions and VM allocations). Software can mutate fiat boundaries; it cannot physically destroy objects.
-4. **Specific Inherence vs. Generic Dependence**: Legal roles ($S_{2a}$) inhere specifically in biological persons and cannot migrate. Information Content Entities ($S_3$) depend generically on physical carriers and copy effortlessly.
-5. **Enforce Referent Tracking**: Never allow an LLM agent to emit ungrounded identifiers directly into production systems. Route all designative tokens through a Zone B compiler gate enforcing the Ceusters-Smith Matrix (RRU, UNRU, RNRU, NRU).
+### Validity and practical reach
 
----
-*Next: [Chapter 3: The Tri-Stratum Model and the 7-Sublayer Canvas](../part1_foundations/03_tri_stratum_model.md)*
+The **content** remains available through its printed copy. The **permission** has ceased under the stated rule. The **driver’s reading** is an occurrence that helps explain the journey. The existence of the first, the end of the second and the occurrence of the third are perfectly compatible.
+
+Vary the rule. Suppose withdrawal takes effect only when the driver acknowledges it. If the driver has received nothing, the same physical sequence now goes with a different institutional history. The printed text alone cannot choose between them.
+
+The supplier needs two answers. When did the authorisation end? Which holders can still act on an obsolete instruction? The first depends on the rule of withdrawal. The second calls for a map of recipients and copies. Even where notice is unnecessary for validity, it can be indispensable to prevent an avoidable trip.
+
+## 2.13 Can a claim change hands?
+
+After delivery the grocer owes the agreed price to the supplier. Suppose their institution permits the supplier to assign its claim to a finance house. Under the rule we stipulate, the same outstanding claim continues with a new holder. The grocer owes the amount once.
+
+A difficulty arises if we identified the claim with one bearer’s particular creditor role. A role that inheres in the supplier cannot simply detach itself and begin to inhere in the finance house. Yet our rule explicitly preserves the claim. Is there a contradiction?
+
+### Two descriptions of the transaction
+
+We can preserve the identity of the claim $k$ while recording who holds it at a time. Write $s$ for the supplier, $f$ for the finance house and $t_1,t_2$ for times on opposite sides of the assignment.
+
+$$
+\operatorname{holds}(s,k,t_1)
+\land \operatorname{holds}(f,k,t_2)
+\land s \ne f .
+$$
+
+The continuity belongs to $k$. The supplier’s role in respect of that claim can end and a different bearer’s role can begin. We have added a domain account of a continuing claim, its holders and the act that changes them. BFO’s account of a role alone would not tell us whether the institution recognises such continuity.
+
+Consider a contrasting rule under which the parties extinguish one claim and create a successor. Then we would need two identifiers and a relation linking the successor to its predecessor. Both histories could end with exactly the same outstanding balance and the same payee.
+
+### Why the difference matters
+
+Suppose a question was raised against the original claim before the transfer. A clerk needs to know which history and which rule to consult before carrying that question forward. Overwriting the payee name suppresses the assignment. Cloning the balance risks presenting the grocer with two outstanding sums. A faithful record preserves how the present position came about.
+
+## 2.14 What the two classifications explain
+
+BFO distinguishes a process from its participants and a quality from its bearers. The three strata introduced in Chapter 1 distinguish material, institutional and informational entities. Should the strata simply replace the top branches of BFO?
+
+Try the proposed substitution on the receipt. The movement of a pen across paper unfolds in time. So does the exercise of a power to accept a consignment. The movement can occur during a rehearsal, with no act of acceptance. Whether it constitutes acceptance depends on the participants, the circumstances and the applicable rule.
+
+| Item in the case | Question about its persistence | Enterprise question |
+| --- | --- | --- |
+| Sheet | Is this the original piece of paper? | Where is the carrier? |
+| Inscription content | Does another copy convey it? | What did the clerk report? |
+| Signing | When did the process occur? | In what capacity did Lea act? |
+| Claim | What preserves its identity? | Who can demand performance? |
+
+### A relation to be explained
+
+An institution can make the performance of a specified procedure count as acceptance. The physical movements provide a basis for the act. The words give it intelligible content. The rule and circumstances determine its effect. Our account distinguishes these contributions without requiring three independent trips to the dock.
+
+There is a philosophical choice here. One might describe a single event under different aspects, or distinguish the constituting process from the act it constitutes. A warehouse model should make its choice explicit before asserting that two event identifiers count two performances. The case requires us to preserve the difference between valid acceptance and rehearsal. It does not by itself settle the metaphysics of event identity.
+
+For the rest of this book we distinguish the institutional act from its material performance and link the two. This makes room for a failed attempt and for a later dispute about the effect of a signature.
+
+## 2.15 The driver’s two cartons
+
+We can now answer the question with which the chapter opened. The driver finds two sound cartons. Both bear the right product code. Can the clerk credit them to the grocer?
+
+Let $A$ be the set of individual cartons in the first handover and $B$ the set offered for the second. The first count was 38. The second is 2. The number of distinct cartons represented by both counts is
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B| .
+$$
+
+The vertical bars mean “number of members”. The last term subtracts cartons counted on both occasions. If the two newly scanned labels belonged to cartons already on the dock, the intersection could contain two and the total would remain thirty-eight. If the sets are disjoint, the total reaches forty. That is the first test.
+
+### Beyond arithmetic
+
+The second test concerns conformity. The two may be from a lot the grocer agreed to exclude. The third concerns allocation. The supplier may have reserved both for a different buyer under terms that forbid substitution. The fourth concerns performance. Cartons still on the van are available for a handover that has yet to occur.
+
+Change the facts. The terms permit substitution, the cartons conform, they are free for allocation and the supplier directs this driver to deliver them. He hands them to the grocer at 14:42. Under the terms of Chapter 1 the required quantity has now been delivered. The grocer need never have acquired a right to those two particular cartons before the handover.
+
+A final caution concerns our notation. An identifier set is an adequate proxy for $A$ only if the assignments support the count. Two unique strings on one box can make the arithmetic come out beautifully and the answer come out wrong.
+
+## 2.16 From a name to a warranted entry
+
+Consider an assistant allowed to propose an amendment to the register. It supplies a plausible carton identifier and an order number. The following procedure is one engineering use of the distinctions we have made. Each step can fail after its predecessor has succeeded.
+
+### 1 · Recover the assignment
+
+The driver supplies *North depot, C17, today’s run*. The assignment record picks out one carton. If two current assignments fit, preserve both candidates and ask for a discriminating observation. If no assignment is available, record which source was searched. The physical search can continue.
+
+### 2 · Check the kind of target
+
+The object so identified must be a carton. A cage containing two cartons can have a valid code and travel to the right address. The observation *one cage* cannot be added to *thirty-eight cartons*. If we rely on a packing list, we must also establish that the contents remained as listed.
+
+### 3 · Establish the relation to the order
+
+Check the undertaking’s substitution terms, the lot, any prior allocation and the authority of whoever assigned the goods. The result may be a real carton that the clerk must decline to credit. That is a valuable finding. Deleting the carton from the register would turn an allocation problem into an inventory error.
+
+### 4 · Record the outcome at the proper time
+
+A receiving observation connects the carton with the handover. A later message can correct or corroborate that observation. Keep the time of the occurrence and the time the information became available separately. Record which evidence warranted the change so that a contrary observation can be assessed against it.
+
+> **A limit of automation**
+>
+> A system that checks every reference can still accept a false claim about two real things. The fact that both the carton and the grocer exist tells us nothing about whether one reached the other.
+
+## 2.17 Problems
+
+### 1 · The travelling label
+
+A clerk peels label C17 off a damaged carton, attaches it to a new carton and transfers the twelve bottles. The code was originally assigned to the cardboard container. Identify what persisted through the operation and what changed. Give an alternative assignment policy under which keeping the label could be appropriate.
+
+### 2 · Two signatures
+
+Lea acknowledges custody at 10:55. At 11:00 the manager withdraws her authority. The terminal uploads its stored record at 11:05. The office rejects it because the list of authorised receivers no longer includes her. Under what rule would this rejection be a mistake? Under what rule could it be correct?
+
+### 3 · The extra carton
+
+The morning report contains forty-one carton references. Two codes identify the same carton. One further code came from a training record and was mistakenly believed to identify another carton. Every remaining code correctly identifies a distinct carton. How many distinct cartons do the references establish? What did the discovery about the training record change?
+
+### 4 · Which promise did the data settle?
+
+The supplier agrees to keep an up-to-date packing instruction available to both depots for the whole week. On Friday the assistant reads the current version from both sites and finds agreement. Give a counterexample to its proposed conclusion. Describe an evidence source that would narrow the gap, and specify a limitation of that source.
+
+> **A design problem**
+>
+> Sketch the smallest register that would let a new clerk reconstruct the case in Section 2.15 after one label had been replaced. Ask a partner to create two different histories that your register cannot distinguish. Decide whether that difference could change the grocer’s claim.
+
+## 2.18 Worked answers
+
+**1 · The travelling label.** The piece of paper, its inscription and the twelve bottles can persist. The original box and the replacement are distinct. Reusing C17 without a record of the change will make a query about damaged packaging return the new box. If C17 identifies a particular collection of bottles whose membership has been preserved, moving the label can be appropriate. Record the sequence of containers either way.
+
+**2 · Two signatures.** Under a rule that makes a properly authorised acknowledgement effective when signed at the dock, check authority at 10:55. Upload time measures delay. Under a different rule requiring valid authority on registration, the 11:05 check may decide the issue. A record of both times lets us apply either rule without changing the history.
+
+**3 · The extra carton.** The pair of aliases contributes one excess reference. The training code contributes another. The remaining number of distinct referents is $41-1-1=39$. This gives a count of identified cartons, with no guarantee that all were on the van. The empty reference went from unrecognised to recognised. No carton disappeared at the moment of discovery.
+
+**4 · A week of availability.** Both depots might have lost access on Tuesday. A correct reading on Friday cannot exclude that history. Time-stamped probes from each depot establish availability on the occasions sampled. An interruption between probes could still escape. If the undertaking tolerates short interruptions, specify their duration and consider whether the observations could detect every interruption that matters.
+
+### One answer to the design problem
+
+Begin with a carton register, a dated history of label assignments, a record of handovers with their participants, and a link allocating each accepted unit to an undertaking. Associate observations with the events they describe. A model with one mutable *current label* cannot reconstruct an earlier scan after relabelling. Add an effective period to the assignment and try the exercise again. The point is to discover what the missing distinction costs.
+
+## 2.19 Guide to the sources
+
+### Categories and relations
+
+[ISO/IEC 21838-2:2021](https://www.iso.org/standard/74572.html) specifies Basic Formal Ontology. The [BFO 2020 repository](https://github.com/BFO-ontology/BFO-2020) provides the formal artefacts. In the [core vocabulary](https://github.com/BFO-ontology/BFO-2020/blob/master/21838-2/owl/bfo-core.ttl), compare *role* (BFO:0000023), *specifically dependent continuant* (BFO:0000020), *generically dependent continuant* (BFO:0000031), *inheres in* (BFO:0000197) and *concretizes* (BFO:0000059). Ask which relates an inscription to a bearer and which relates it to repeatable content.
+
+### Information and aboutness
+
+The OBO Foundry entry for the [Information Artifact Ontology](https://obofoundry.org/ontology/iao.html) links to its vocabulary and the ontology of document acts. Begin with *information content entity* (IAO:0000030) and *directive information entity* (IAO:0000033).
+
+Barry Smith and Werner Ceusters, [“Aboutness”](https://ceur-ws.org/Vol-1515/regular10.pdf), *International Conference on Biomedical Ontology* (2015), examine how the parts of a representation relate to their targets. Compare the distinctions on page 4 with the examples in Section 2.11.
+
+### Reference and correction
+
+Werner Ceusters and Barry Smith, [“Strategies for Referent Tracking in Electronic Health Records”](https://pubmed.ncbi.nlm.nih.gov/16198639/), *Journal of Biomedical Informatics* (2006), explain why a code for a type cannot do the work of a name for a particular. Read Werner Ceusters’s [“Dealing with Mistakes in a Referent Tracking System”](https://www.referent-tracking.com/RTU/files/OIC2007CeustersRevised/1.0/OIC2007CeustersRevised.pdf) (2007) alongside the travelling-label problem.
+
+### The next question
+
+The grocer now holds the goods. The order, the permission to use a side door, the instruction on the label and the two records of handover all have different histories. The next task is to say which differences the three strata capture, and what connects an act in one stratum with a change in another.

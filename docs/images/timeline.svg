@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="208" viewBox="0 0 800 208">
+<title>Handover and confirmation</title>
+<rect width="800" height="208" fill="#f5f6f2"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#142f40">
+<path d="M60 111H741" stroke="#859a9d" stroke-width="2"/>
+<path d="M60 111H397" stroke-width="4" stroke="#086863"/>
+<path d="M397 111H684" stroke-width="3" stroke="#142f40" stroke-dasharray="5 6"/>
+<path d="M575 18V192" stroke="#a74420" stroke-width="2"/>
+<g font-size="17" fill="#a74420" text-anchor="end"><text x="561" y="37">15:00</text><text x="561" y="58">Deadline</text></g>
+<g fill="#086863">
+<circle cx="60" cy="111" r="8"/><circle cx="397" cy="111" r="8"/>
+</g><circle cx="684" cy="111" r="8" fill="#142f40"/>
+<g font-size="24" font-weight="bold">
+  <text x="42" y="88">14:05</text><text x="397" y="88" text-anchor="middle">14:42</text><text x="684" y="88" text-anchor="middle">15:10</text>
+</g>
+<g font-size="20"><text x="42" y="151">38 received</text><text x="397" y="151" text-anchor="middle">2 more arrive</text><text x="684" y="151" text-anchor="middle">Office learns</text>
+<text x="42" y="178" fill="#086863">2 outstanding</text><text x="397" y="178" text-anchor="middle" fill="#086863">40 in custody</text><text x="684" y="178" text-anchor="middle">of the 40</text></g>
+</g>
+</svg>

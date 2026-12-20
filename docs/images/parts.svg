@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="230" viewBox="0 0 800 230">
+<title>Object, fiat part and aggregate</title>
+<rect width="800" height="230" fill="#f5f6f2"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#142f40">
+<defs>
+ <g id="box" stroke="#153746" stroke-width="2.1" stroke-linejoin="round">
+ <path d="M0 0l60-28 60 28-60 28z" fill="#c0dfd5"/>
+ <path d="M0 0l60 28v64L0 64z" fill="#86b9ae"/>
+ <path d="M60 28l60-28v64L60 92z" fill="#408081"/>
+ <path d="M25-12l60 28v14l10-5V11L35-16z" stroke="none" fill="#f9f1d9"/>
+ </g>
+</defs>
+<path d="M264 23V207M530 23V207" stroke="#c3cfcc"/>
+<use xlink:href="#box" x="70" y="69"/>
+<g transform="translate(336 69)">
+<use xlink:href="#box"/>
+<path d="M0 0l30-14 60 28-30 14z" fill="#e8a171" stroke="#763c24" stroke-width="1.7"/>
+<path d="M30-40V50l60 28V-12z" fill="#f8ba87" fill-opacity=".42" stroke="#9b3d1b" stroke-width="2.5" stroke-dasharray="5 4"/>
+</g>
+<g transform="translate(572 53) scale(.67)">
+ <use xlink:href="#box" x="73"/><use xlink:href="#box" y="38"/>
+ <use xlink:href="#box" x="148" y="38"/><use xlink:href="#box" x="73" y="76"/>
+</g>
+<g text-anchor="middle" font-weight="bold" font-size="20">
+ <text x="130" y="201">Object</text><text x="396" y="201">Fiat object part</text><text x="666" y="201">Object aggregate</text>
+</g>
+</g>
+</svg>

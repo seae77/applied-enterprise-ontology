@@ -7,16 +7,17 @@ repo_name: seae77/applied-enterprise-ontology
 
 theme:
   name: material
+  font: false
   palette:
     - scheme: default
-      primary: indigo
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: indigo
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -24,7 +25,7 @@ theme:
     - navigation.instant
     - navigation.tracking
     - navigation.sections
-    - navigation.expand
+    - navigation.footer
     - navigation.top
     - content.code.copy
     - content.action.edit
@@ -43,15 +44,18 @@ markdown_extensions:
   - toc:
       permalink: true
 
+extra_css:
+  - stylesheets/book.css
+
 extra_javascript:
-  - https://polyfill.io/v3/polyfill.min.js?features=es6
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js
 
 nav:
-  - Home: index.md
+  - Preface: index.md
   - Part I - Foundations & Tri-Stratum:
-      - '1. Semantic Drift & Realism': part1_foundations/01_realism_and_drift.md
-      - '2. Upper Ontologies (BFO & IAO)': part1_foundations/02_upper_ontologies_bfo_iao.md
+      - '1. Semantic drift and realism': part1_foundations/01_realism_and_drift.md
+      - '2. BFO, information and reference': part1_foundations/02_upper_ontologies_bfo_iao.md
       - '3. Tri-Stratum & 7-Sublayer Canvas': part1_foundations/03_tri_stratum_model.md
   - Part II - Social Acts & Institutional Mechanics:
       - '4. Speech Acts (Reinach & Searle)': part2_social_acts/04_speech_acts_reinach_searle.md

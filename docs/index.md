@@ -1,63 +1,26 @@
 # Applied Enterprise Ontology & Autonomous Systems
-### *Foundations, Institutional Mechanics, Neuro-Symbolic Architecture, and Industry Practice*
 
-**Sebastian Aeschbach**  
-*Geneva, Switzerland*
+**Sebastian Aeschbach** · Geneva, Switzerland
 
----
+## Preface
 
-## Preface: The Dual Crisis of Modern Computing
+A grocer signs for a pallet. The driver asks her to enter the number of cartons. She writes *38*, crosses it out, writes *40*, and hands back the pen. What changed in the yard while she was writing?
 
-We stand at the convergence of two profound engineering crises:
+There is a tempting answer. Only the record changed. Now suppose the two cartons were behind the cab, and the driver passed them down while she was counting. Or suppose she had agreed to accept thirty-eight in full satisfaction and the form had no place to say so. Each story leaves the clerk with the same last number. Each calls for a different response.
 
-1. **The Semantic Crisis of Enterprise Data**: Decades of relational databases, microservices, and ad-hoc JSON schemas have created vast, disconnected silos. Enterprises store petabytes of data, but cannot answer fundamental questions across company boundaries without armies of human glue: *What is the legal status of this delivery?*, *Who holds the power to cancel this invoice?*, *Does this code deployment actually satisfy our regulatory obligations?*
-2. **The Hallucination Crisis of Autonomous AI**: The rapid deployment of Large Language Models (LLMs) as autonomous agents has exposed a critical design flaw. LLMs operate strictly as probabilistic token predictors. When asked to execute tasks in an enterprise, they suffer from **ontological blindness**—they treat a database table, a physical shipment, an unmerged pull request, and a customer debt as interchangeable text strings.
+This book is about the work that a competent clerk does before entering a number. She identifies what is being counted, asks whose account it is, and knows when a signature does more than report a fact. An autonomous system needs a way to preserve these distinctions when the clerk is no longer there to supply them.
 
-### The Purpose of this Textbook
+### How to read the foundations
 
-This book establishes a rigorous, unified foundation for solving both crises. It bridges **Formal Realist Philosophy** (what is real) with **Modern Systems Engineering** (how to build reliable, self-governing software).
+Start with the question *What would have to change for the answer to be different?* In Chapter 1 we vary one incident at a time. We can then say why moving two cartons, amending a record and releasing a supplier from a duty solve different problems. Chapter 2 asks how to describe the participants, events, inscriptions and claims precisely enough that the distinctions survive a change of system.
 
-It is divided into two continuous treatises:
+The order matters. Our account of what a supplier owes should still make sense in an office equipped with nothing more than paper, ink and a counter. The engineering problem comes afterwards. Which observations would justify a machine in recording that the supplier had performed?
 
-* **The Pure Ontology (Volume I)**: A strictly non-computational metaphysical theory of enterprise entities, social acts, and deontic reality. It holds whether computers exist or not.
-* **The Autonomous Systems Protocol (Volume II)**: The computational realization of that ontology in software—defining how compilers, deterministic gates (Zone B), version control systems, and knowledge graphs enforce institutional reality on silicon.
+The cases are constructed. Their trading rules are stated wherever an outcome depends on them. You can challenge a conclusion by changing one rule and working out which parts of the argument survive. Keep a pencil beside you. Several of the most useful answers are pairs of histories that look exactly alike on a screen.
 
----
+### Read the chapters
 
-## The Core Foundations at a Glance
+1. [Semantic drift and realism](part1_foundations/01_realism_and_drift.md)
+2. [Basic Formal Ontology, information and reference](part1_foundations/02_upper_ontologies_bfo_iao.md)
 
-### 1. The Tri-Stratum Canvas (, S_2, S_3$)
-Every entity in an enterprise exists within one of three irreducible strata:
-
-* **Stratum $ (The Material Plane)**: Autonomous physical continuants and causal processes—servers, hard drive sectors, paper documents, and CPU clock ticks.
-* **Stratum $ (The Institutional Plane)**: Deontic reality—rights, duties, claims, standing rules (*Seinsollen*), directed obligations (*Tunsollen*), and the social acts that create or extinguish them.
-* **Stratum $ (The Informational Plane)**: Generically dependent content entities—directive blueprints ({3b}$), descriptive evidence and logs ({3a}$), and atomic designative identifiers ({3c}$).
-
-### 2. The Separation of Powers (Control Zones A, B, C)
-To prevent autonomous agents from hallucinating catastrophic mutations into live systems, the architecture enforces a strict tripartite division:
-
-* **Zone A (The Generative Proposer)**: The sandbox where probabilistic models (LLMs) operate. Zone A produces *uncommitted drafts* in {3b}$. It has zero direct access to production databases or payment rails.
-* **Zone B (The Deterministic Gatekeeper)**: Non-LLM, closed-world symbolic verification engines (syntax linters, SHACL shape validators, cryptographic hash verifiers). Zone B evaluates drafts against standing rules ({2a.1}$) and outputs boolean, unforgeable receipts.
-* **Zone C (The Institutional Kernel)**: The append-only state commitment layer (Git master, ERP database, banking APIs). Zone C executes state transitions ({2b} / S_{1b}$) **if and only if** Zone B presents a valid cryptographic receipt.
-
----
-
-## Suggested Reading Paths
-
-`
-                  ┌────────────────────────────────────────┐
-                  │          HOW TO READ THIS BOOK         │
-                  └───────────────────┬────────────────────┘
-                                      │
-              ┌───────────────────────┴───────────────────────┐
-              ▼                                               ▼
-   [Path A: Theoretical Ontologist]                [Path B: AI Systems Engineer]
-   • Part I: Realism & Strata                      • Part I: Ch 1 (Drift Crisis)
-   • Part II: Social Acts & Hohfeld                • Part III: Control Zones & Table K
-   • Part III: Epistemic Hygiene                   • Part IV: Knowledge Graphs & SHACL
-   • Part IV: OWL 2 & Description Logic            • Part V: Neuro-Symbolic Agent Governance
-   • Appendix A: Formal Axioms                     • Part VI: Case Studies & Production Code
-`
-
----
-*Proceed to [Chapter 1: The Crisis of Semantic Drift in Enterprise Systems](part1_foundations/01_realism_and_drift.md) to begin.*
+The rest of the book is outlined in the navigation. Part I continues with the three strata. Later parts take up social acts, settlement, knowledge representation, autonomous systems and enterprise cases.
