@@ -53,37 +53,37 @@ extra_javascript:
 
 nav:
   - Preface: index.md
-  - Part I - Foundations & Tri-Stratum:
+  - Part I · Foundations:
       - '1. Semantic drift and realism': part1_foundations/01_realism_and_drift.md
-      - '2. BFO, information and reference': part1_foundations/02_upper_ontologies_bfo_iao.md
-      - '3. Tri-Stratum & 7-Sublayer Canvas': part1_foundations/03_tri_stratum_model.md
-  - Part II - Social Acts & Institutional Mechanics:
-      - '4. Speech Acts (Reinach & Searle)': part2_social_acts/04_speech_acts_reinach_searle.md
-      - '5. Document Acts (d-acts)': part2_social_acts/05_document_acts_dacts.md
-      - '6. Tunsollen vs. Seinsollen': part2_social_acts/06_tunsollen_seinsollen.md
-  - Part III - Epistemic Hygiene & Closure Calculus:
-      - '7. Epistemic Hygiene': part3_closure_calculus/07_epistemic_hygiene.md
-      - '8. Rule Table K & Settlement': part3_closure_calculus/08_rule_table_k_settlement.md
-      - '9. Control Zones (A, B, C)': part3_closure_calculus/09_control_zones.md
-  - Part IV - Modern Knowledge Stack:
-      - '10. Semantic Web & OWL 2': part4_tech_stack/10_semantic_web_owl_shacl.md
-      - '11. Graph Databases & Triplestores': part4_tech_stack/11_graph_databases.md
-      - '12. SHACL & LinkML Compilers': part4_tech_stack/12_shacl_linkml.md
-      - '13. Industry Domain Ontologies': part4_tech_stack/13_industry_ontologies.md
-  - Part V - Neuro-Symbolic Agent Governance:
-      - '14. Sandboxed Proposers': part5_neuro_symbolic/14_neuro_symbolic_pattern.md
-      - '15. Git as Institutional Ledger': part5_neuro_symbolic/15_git_as_institutional_log.md
-      - '16. Deterministic Diff Gates': part5_neuro_symbolic/16_coding_gate.md
-  - Part VI - Enterprise Case Studies:
-      - '17. Cross-Repo E-Commerce & ERP': part6_case_studies/17_ecommerce_erp_case_study.md
-      - '18. Task Settlement & Audit Governance': part6_case_studies/18_executive_task_governance.md
-  - Part VII - Verification & Regulatory Compliance:
-      - '19. Automated Reasoning & Proofs': part6_enterprise_governance/19_automated_reasoning.md
-      - '20. Regulatory & Legal Ontologies': part6_enterprise_governance/20_regulatory_compliance.md
-      - '21. Knowledge Graph Modernization': part6_enterprise_governance/21_kg_modernization.md
+      - '2. Basic Formal Ontology, information and reference': part1_foundations/02_upper_ontologies_bfo_iao.md
+      - '3. Three strata and seven sublayers': part1_foundations/03_tri_stratum_model.md
+  - Part II · Social acts and obligations:
+      - '4. What a promise changes': part2_social_acts/04_speech_acts_reinach_searle.md
+      - '5. Document acts and the life of a copy': part2_social_acts/05_document_acts_dacts.md
+      - '6. What ought to be and who ought to act': part2_social_acts/06_tunsollen_seinsollen.md
+  - Part III · Evidence and settlement:
+      - '7. What an empty list can prove': part3_closure_calculus/07_epistemic_hygiene.md
+      - '8. Rule Table K and settlement': part3_closure_calculus/08_rule_table_k_settlement.md
+      - '9. Who may change the register?': part3_closure_calculus/09_control_zones.md
+  - Part IV · Knowledge representation:
+      - '10. A graph of the handovers': part4_tech_stack/10_semantic_web_owl_shacl.md
+      - '11. Where to keep a graph': part4_tech_stack/11_graph_databases.md
+      - '12. What a schema can promise': part4_tech_stack/12_shacl_linkml.md
+      - '13. Identity across institutions': part4_tech_stack/13_industry_ontologies.md
+  - Part V · Governing autonomous systems:
+      - '14. A language model at the order desk': part5_neuro_symbolic/14_neuro_symbolic_pattern.md
+      - '15. What a Git history establishes': part5_neuro_symbolic/15_git_as_institutional_log.md
+      - '16. Deciding what a change authorises': part5_neuro_symbolic/16_coding_gate.md
+  - Part VI · Enterprise cases:
+      - '17. The jar, the tray and the order': part6_case_studies/17_ecommerce_erp_case_study.md
+      - '18. The executive’s unfinished work': part6_case_studies/18_executive_task_governance.md
+  - Part VII · Verification and governance:
+      - '19. What a reasoner can prove': part6_enterprise_governance/19_automated_reasoning.md
+      - '20. A rule, a jurisdiction and a date': part6_enterprise_governance/20_regulatory_compliance.md
+      - '21. Moving the register without losing the case': part6_enterprise_governance/21_kg_modernization.md
   - Appendices:
-      - 'Appendix A: Formal Axioms': appendices/appendix_a_axioms.md
-      - 'Appendix B: Rule Table K': appendices/appendix_b_table_k.md
-      - 'Appendix C: Production Code': appendices/appendix_c_code.md
-      - 'Appendix D: Master Schemas': appendices/appendix_d_schemas.md
-      - 'Appendix E: Glossary': appendices/appendix_e_glossary.md
+      - 'Appendix A. Formal reference for the six arguments': appendices/appendix_a_axioms.md
+      - 'Appendix B. Rule Table K in use': appendices/appendix_b_table_k.md
+      - 'Appendix C. An executable settlement exercise': appendices/appendix_c_code.md
+      - 'Appendix D. A laboratory dataset and two schemas': appendices/appendix_d_schemas.md
+      - 'Appendix E. Glossary and reading index': appendices/appendix_e_glossary.md

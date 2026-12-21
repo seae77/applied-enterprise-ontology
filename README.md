@@ -6,16 +6,13 @@ A grocer has counted thirty-eight cartons. The portal reports forty. What does t
 
 ## Reading the book
 
-The [preface](docs/index.md) introduces the case. The first two chapters contain worked arguments, diagrams, exercises and answers.
+The [preface and contents](docs/index.md) link to 21 chapters in seven parts. Begin with [the grocer’s order](docs/part1_foundations/01_realism_and_drift.md), follow the [settlement argument](docs/part3_closure_calculus/08_rule_table_k_settlement.md), or work through the [jar and tray case](docs/part6_case_studies/17_ecommerce_erp_case_study.md). The five appendices include the formal reference, Rule Table K, executable Python exercises, graph and validation examples, and a glossary.
 
-1. [Semantic drift and realism](docs/part1_foundations/01_realism_and_drift.md) develops the deletion test, the difference between an attempt and its result, and the evidence needed to support a negative finding.
-2. [Basic Formal Ontology, information and reference](docs/part1_foundations/02_upper_ontologies_bfo_iao.md) follows the same goods through repacking, relabelling, transfer and acceptance. It distinguishes BFO, IAO and referent tracking from the book’s enterprise model.
-
-Chapters 3–21 and the appendices are outlines. [The web edition](https://seae77.github.io/applied-enterprise-ontology/) follows the default branch. The [navigation](mkdocs.yml) lists the planned sections.
+The [public site](https://seae77.github.io/applied-enterprise-ontology/) tracks the default branch. Local builds reflect the checked-out manuscripts.
 
 ## Building both editions
 
-Edit the Markdown under `docs/` and the shared SVG illustrations in `docs/images/`. The print edition includes the preface and the two written chapters. Each second-level heading starts a new teaching unit in print. Keep the image descriptions in Markdown for screen readers and put the numbered figure caption directly below the image.
+Edit the Markdown under `docs/` and the shared SVG illustrations in `docs/images/`. The combined PDF collects all numbered chapters in order and the lettered appendices. Chapters 1 and 2 use page-sized teaching units. Later chapters flow across pages. Keep the image descriptions in Markdown for screen readers and put the numbered figure caption directly below the image.
 
 Run these commands in a dedicated Python environment at the root of a Git checkout. The web edition uses MkDocs Material and loads MathJax in the browser.
 
@@ -31,9 +28,9 @@ For the PDFs, install Pandoc on the command path. The reference build uses Pando
 python -m pip install -r print/requirements.txt
 python print/book.py
 python print/book.py --chapter 1
-python print/book.py --chapter 2
+python print/book.py --chapter 17
 ```
 
-PDFs go to `site/pdf/` by default. A clean MkDocs build replaces that directory. Use `--out PATH` to write elsewhere. Each PDF records the source revision in its keywords. The cover and page layout are in `print/`. No chapter text is authored there.
+The chapter option accepts 1 through 21. PDFs go to `site/pdf/` by default. A clean MkDocs build replaces that directory. Use `--out PATH` to write elsewhere. Each PDF records the source revision in its keywords. The cover and page layout are in `print/`. No chapter text is authored there.
 
 Text and illustrations are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Code is licensed under MIT.
