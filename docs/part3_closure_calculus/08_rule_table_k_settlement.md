@@ -123,9 +123,15 @@ Compare the histories.
 
 A list of tasks with no further action might combine the first two histories. A study of supplier reliability needs to distinguish them. A study of lost sales needs the reason for the second. Information discarded by a single completion flag is surprisingly hard to recover later.
 
-### Time indexed judgement
+### Judgement at a particular time
 
-Suppose $J(o,\tau)$ reports the office’s best supported disposition at the recording time $\tau$. The notation lets the office write $J(o,15{:}10)=\mathsf{SETTLED}$ and $J(o,16{:}00)=\mathsf{DISPUTED}$ without asserting that the handover occurred and failed to occur at the same instant.
+Write $J(o,\tau)$ for the office’s best supported disposition at recording time $\tau$. Let $t_1$ denote 15:10 and $t_2$ denote 16:00. The register can then show both judgements.
+
+$$
+J(o,t_1)=\mathrm{SETTLED},\qquad J(o,t_2)=\mathrm{DISPUTED}.
+$$
+
+The second entry records a challenge to the first. The two entries can coexist even though the handover itself has only one history.
 
 When is a challenge strong enough to change the current disposition? An unsigned rumour and the grocer producing two copies of one serial number need different treatment. A practice can record every challenge, reserve immediate suspension for specified grounds and require a competent decision before reversing an allocation. The status of a challenge and its effect on a settlement are separate facts. This keeps a customer’s right to question a result from becoming an automatic power to erase a duly established performance.
 
