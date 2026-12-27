@@ -1,8 +1,5 @@
 # Chapter 2: Foundational Upper Ontologies (BFO, IAO, and Referent Tracking)
 
-> *"An ontology is not a mere data dictionary, a relational schema, or an entity-relationship diagram; it is a formal, axiomatic theory of the entities that exist within a domain of reality, their essential natures, and the objective dependency relations that bind them together. When computer science conflates the representation with the represented—mistaking syntax for reality—our automated systems inevitably drift, hallucinate, and collapse."*  
-> — Barry Smith & Werner Ceusters, *Ontological Realism and the Foundations of Information Systems*
-
 ---
 
 ## 2.1 The Metaphysical Foundation of Computing
@@ -271,17 +268,17 @@ Designative ICEs are non-descriptive, atomic symbols whose sole functional role 
 
 ## 2.6 The Ceusters-Smith Referent Tracking Framework (RT)
 
-In 2005, Werner Ceusters and Barry Smith published *Referent Tracking: An Architectural Framework for Medical Information Systems*. The impetus was an alarming realization: in modern hospital information systems, thousands of medical errors, patient misidentifications, and fatal drug interactions occur not because doctors lack medical knowledge, but because software systems confuse **the representation of a patient** with **the physical patient**.
+In 2005, Werner Ceusters and Barry Smith published [*Tracking Referents in Electronic Health Records*](https://philarchive.org/rec/CEUTRI). They argue that a health record should give a unique identifier not only to the patient, but to every clinically relevant particular it speaks about: the disorder, the body part, the treatment. The underlying problem is that software systems confuse **the representation of a patient** with **the physical patient**.
 
 In this treatise, we recognize that **autonomous AI agents are suffering from the exact same crisis as early healthcare IT**. 
 
 When an LLM agent executes a reasoning loop, it generates alphanumeric tokens. In an ungoverned agent architecture, if the LLM emits `"supplier_id": "SUPP-0482"`, the database executes the query without question. If `"SUPP-0482"` was hallucinated by the model's stochastic attention mechanism, the database either fails closed (crashing the pipeline) or, far worse, silently matches an unintended third-party account, transferring funds or leaking sensitive data.
 
-Referent Tracking solves this by establishing a rigorous **Epistemic Classification of Identifiers**. Before any designative symbol ($S_{3c}$) generated in Zone A is allowed to cross into Zone C for state execution, the deterministic gate in Zone B evaluates it against the **Ceusters-Smith Referent Tracking Matrix**:
+Referent Tracking solves this by establishing a rigorous **Epistemic Classification of Identifiers**. Before any designative symbol ($S_{3c}$) generated in Zone A is allowed to cross into Zone C for state execution, the deterministic gate in Zone B evaluates it against the following **Referent Tracking Matrix**, which this book adapts from Smith and Ceusters:
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ CEUSTERS-SMITH REFERENT TRACKING MATRIX FOR AUTONOMOUS SYSTEMS                         │
+│ REFERENT TRACKING MATRIX FOR AUTONOMOUS SYSTEMS (adapted from Smith & Ceusters 2015)   │
 ├────────────────────┬─────────────────────┬───────────────────┬─────────────────────────┤
 │ UNIT KIND          │ ONTOLOGICAL STATUS  │ LOGICAL MEANING   │ GATE ACTION (ZONE B)    │
 ├────────────────────┼─────────────────────┼───────────────────┼─────────────────────────┤
@@ -289,7 +286,7 @@ Referent Tracking solves this by establishing a rigorous **Epistemic Classificat
 │ (Referring Unit)   │                     │ verified entity e │ Forward to Zone C       │
 ├────────────────────┼─────────────────────┼───────────────────┼─────────────────────────┤
 │ UNRU               │ Epistemic Void      │ Syntactically OK, │ UNVERIFIABLE            │
-│ (Unknown Unit)     │                     │ referent unproved │ Halt via Axiom 4       │
+│ (Unknown Unit)     │                     │ referent unproved │ Halt via Axiom 4        │
 ├────────────────────┼─────────────────────┼───────────────────┼─────────────────────────┤
 │ RNRU               │ Alias / Synonym     │ Points to already │ RECONCILE               │
 │ (Redundant Unit)   │                     │ tracked entity    │ Map to Canonical RRU    │
@@ -298,6 +295,8 @@ Referent Tracking solves this by establishing a rigorous **Epistemic Classificat
 │ (Non-Referring)    │                     │ reality (noise)   │ Immediate Hard Block    │
 └────────────────────┴─────────────────────┴───────────────────┴─────────────────────────┘
 ```
+
+**Source and adaptation.** The four abbreviations come from Barry Smith and Werner Ceusters, [*Aboutness: Towards Foundations for the Information Artifact Ontology*](https://ceur-ws.org/Vol-1515/regular10.pdf) (2015). There, `UNRU` means an *unrecognized non-referring* unit: it refers to nothing, but is still believed to refer. `RNRU` means a *recognized non-referring* unit: it was once believed to refer, and is now known not to. This book gives these two abbreviations a different, operational meaning, set out below. The gate actions are also this book's own.
 
 ### 1. Referring Representational Unit (RRU)
 An `RRU` is an identifier that is formally guaranteed to designate exactly one existing entity $e$ within the domain of reality $\mathcal{E}$.
@@ -364,7 +363,7 @@ Settlement occurs if and only if an authoritative lineage-independent sensor $\m
 2. **Continuants vs. Occurrents**: Clearly separate enduring state (Continuants / $S_1, S_2, S_3$) from unfolding processes (Occurrents / Event Sourcing / $S_{1b}, S_{2b}$).
 3. **Respect Mereology**: Distinguish maximal independent Objects from Fiat Object Parts (like disk partitions and VM allocations). Software can mutate fiat boundaries; it cannot physically destroy objects.
 4. **Specific Inherence vs. Generic Dependence**: Legal roles ($S_{2a}$) inhere specifically in biological persons and cannot migrate. Information Content Entities ($S_3$) depend generically on physical carriers and copy effortlessly.
-5. **Enforce Referent Tracking**: Never allow an LLM agent to emit ungrounded identifiers directly into production systems. Route all designative tokens through a Zone B compiler gate enforcing the Ceusters-Smith Matrix (RRU, UNRU, RNRU, NRU).
+5. **Enforce Referent Tracking**: Never allow an LLM agent to emit ungrounded identifiers directly into production systems. Route all designative tokens through a Zone B compiler gate enforcing the Referent Tracking Matrix (RRU, UNRU, RNRU, NRU).
 
 ---
 *Next: [Chapter 3: The Tri-Stratum Model and the 7-Sublayer Canvas](../part1_foundations/03_tri_stratum_model.md)*
