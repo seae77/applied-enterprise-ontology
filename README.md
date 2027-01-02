@@ -3,7 +3,7 @@
 
 **Author:** Sebastian Aeschbach  
 **Status:** Open Textbook & Reference Architecture  
-**License:** CC BY-NC-SA 4.0 / MIT (Code)  
+**License:** © 2026 Sebastian Aeschbach. All rights reserved.  
 
 ---
 
